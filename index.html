@@ -1,1410 +1,873 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammed Sabith — Digital Marketer | SEO | Public & Business Relations</title>
-<meta name="description" content="Muhammed Sabith — Digital Marketer, SEO specialist and Public & Business Relations professional in Abu Dhabi, UAE. 3+ years of experience in SEO, paid ads, social media and AI marketing automation.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --white: #FFFFFF;
-  --off-white: #F7F9F4;
-  --green: #1A7A4A;
-  --green-light: #2ECC71;
-  --green-dark: #0F4D2E;
-  --green-pale: #E8F5EE;
-  --green-mid: #D4EDDA;
-  --black: #0A0A0A;
-  --black-soft: #1A1A1A;
-  --black-mid: #2D2D2D;
-  --yellow: #F5C518;
-  --yellow-light: #FFD93D;
-  --yellow-pale: #FFF9E6;
-  --text: #0A0A0A;
-  --text-dim: #5A5A5A;
-  --text-light: #8A8A8A;
-  --border: rgba(10,10,10,0.08);
-  --border-dark: rgba(10,10,10,0.15);
-  --shadow: 0 4px 24px rgba(10,10,10,0.08);
-  --shadow-lg: 0 12px 48px rgba(10,10,10,0.12);
-}
-
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  font-family: 'Space Grotesk', sans-serif;
-  background: var(--white);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-/* ===== LOADER ===== */
-.loader {
-  position:fixed; inset:0; background:var(--black);
-  z-index:99999; display:flex; align-items:center; justify-content:center;
-  flex-direction:column; gap:2rem;
-  transition:opacity 0.8s, visibility 0.8s;
-}
-.loader.hidden { opacity:0; visibility:hidden; }
-.loader-text {
-  font-family:'Playfair Display',serif;
-  font-size:3rem; color:var(--yellow); letter-spacing:0.1em;
-}
-.loader-bar { width:200px; height:2px; background:rgba(255,255,255,0.1); }
-.loader-fill { height:100%; background:var(--green-light); width:0; animation:lbar 1.8s ease forwards; }
-@keyframes lbar { to { width:100%; } }
-
-/* ===== NAV ===== */
-nav {
-  position:fixed; top:0; left:0; right:0; z-index:1000;
-  padding:1.2rem 5rem;
-  display:flex; align-items:center; justify-content:space-between;
-  background:rgba(255,255,255,0.95); backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  transition:all 0.3s;
-}
-nav.scrolled { padding:0.9rem 5rem; box-shadow:var(--shadow); }
-.nav-logo {
-  font-family:'Playfair Display',serif;
-  font-size:1.5rem; font-weight:700; color:var(--black); text-decoration:none;
-  display:flex; align-items:center; gap:0.5rem;
-}
-.nav-logo .dot { color:var(--green); }
-.nav-links { display:flex; gap:2rem; list-style:none; }
-.nav-links a {
-  font-size:0.82rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase;
-  color:var(--text-dim); text-decoration:none; transition:color 0.2s;
-  position:relative;
-}
-.nav-links a::after {
-  content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px;
-  background:var(--green); transition:width 0.2s;
-}
-.nav-links a:hover { color:var(--green); }
-.nav-links a:hover::after { width:100%; }
-.nav-cta {
-  font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-  color:var(--white); background:var(--black);
-  padding:0.65rem 1.5rem; text-decoration:none; border-radius:3px;
-  display:flex; align-items:center; gap:0.5rem; transition:all 0.2s;
-}
-.nav-cta:hover { background:var(--green); transform:translateY(-1px); }
-.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
-.hamburger span { display:block; width:22px; height:2px; background:var(--black); transition:all 0.3s; }
-.mobile-menu {
-  display:none; position:fixed; inset:0; background:var(--black);
-  z-index:999; flex-direction:column; align-items:center; justify-content:center; gap:2.5rem;
-}
-.mobile-menu.active { display:flex; }
-.mobile-menu a {
-  font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--white);
-  text-decoration:none; transition:color 0.2s;
-}
-.mobile-menu a:hover { color:var(--yellow); }
-.mobile-close { position:absolute; top:2rem; right:2.5rem; background:none; border:none; color:rgba(255,255,255,0.5); font-size:2rem; cursor:pointer; }
-
-/* ===== HERO ===== */
-.hero {
-  min-height:100vh; background: linear-gradient(to right, rgba(0,0,0,0.75), rgba(0,0,0,0.55)), url('background.png') no-repeat center center / cover;
-  display:grid; grid-template-columns:1fr 1fr; align-items:center;
-  padding:8rem 5rem 4rem; gap:4rem; position:relative; overflow:hidden;
-}
-.hero-bg-grid {
-  position:absolute; inset:0;
-  background-image:
-    linear-gradient(rgba(26,122,74,0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26,122,74,0.08) 1px, transparent 1px);
-  background-size:60px 60px;
-}
-.hero-accent {
-  position:absolute; top:-200px; right:-200px;
-  width:600px; height:600px; border-radius:50%;
-  background:radial-gradient(circle, rgba(26,122,74,0.15) 0%, transparent 70%);
-}
-.hero-content { position:relative; z-index:2; }
-.hero-badge {
-  display:inline-flex; align-items:center; gap:0.5rem;
-  background:rgba(245,197,24,0.1); border:1px solid rgba(245,197,24,0.3);
-  color:var(--yellow); font-size:0.72rem; font-weight:600;
-  letter-spacing:0.12em; text-transform:uppercase;
-  padding:0.4rem 1rem; border-radius:100px; margin-bottom:1.5rem;
-}
-.hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--yellow); animation:pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-.hero-name {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(3rem,5.5vw,5.5rem); font-weight:900;
-  line-height:1; color:var(--white); margin-bottom:0.5rem;
-}
-.hero-name .green { color:var(--green-light); }
-.hero-title {
-  font-size:1rem; font-weight:500; letter-spacing:0.06em;
-  color:rgba(255,255,255,0.5); margin:1.5rem 0 2rem;
-  display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;
-}
-.hero-title .sep { color:var(--yellow); opacity:0.6; }
-.hero-desc {
-  font-size:1rem; line-height:1.8; color:rgba(255,255,255,0.6);
-  max-width:500px; margin-bottom:3rem;
-}
-.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
-.btn-primary {
-  font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-  color:var(--black); background:var(--yellow);
-  padding:0.9rem 2rem; text-decoration:none; border-radius:3px;
-  border:none; cursor:pointer; transition:all 0.25s;
-  display:inline-flex; align-items:center; gap:0.5rem;
-}
-.btn-primary:hover { background:var(--yellow-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(245,197,24,0.3); }
-.btn-secondary {
-  font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-  color:rgba(255,255,255,0.8); background:transparent;
-  padding:0.9rem 2rem; text-decoration:none; border-radius:3px;
-  border:1px solid rgba(255,255,255,0.2); cursor:pointer; transition:all 0.25s;
-  display:inline-flex; align-items:center; gap:0.5rem;
-}
-.btn-secondary:hover { border-color:var(--green-light); color:var(--green-light); }
-.hero-stats {
-  display:flex; gap:2.5rem; margin-top:3.5rem;
-  padding-top:3rem; border-top:1px solid rgba(255,255,255,0.1);
-}
-.stat-num {
-  font-family:'Playfair Display',serif;
-  font-size:2.5rem; font-weight:700; color:var(--yellow); line-height:1;
-}
-.stat-label { font-size:0.72rem; font-weight:500; letter-spacing:0.08em; color:rgba(255,255,255,0.4); margin-top:0.3rem; text-transform:uppercase; }
-
-/* HERO RIGHT */
-.hero-right { position:relative; z-index:2; display:flex; flex-direction:column; gap:1.2rem; }
-.hero-card {
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-  border-radius:12px; padding:1.5rem; transition:all 0.3s;
-}
-.hero-card:hover { background:rgba(255,255,255,0.07); border-color:rgba(26,122,74,0.3); }
-.hero-card-label {
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.65rem; color:var(--green-light); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.6rem;
-}
-.hero-card-title { font-size:1rem; font-weight:600; color:var(--white); margin-bottom:0.4rem; }
-.hero-card-desc { font-size:0.83rem; color:rgba(255,255,255,0.5); line-height:1.5; }
-.hero-card-metric {
-  font-family:'Playfair Display',serif;
-  font-size:2rem; font-weight:700; color:var(--yellow); margin-top:0.5rem;
-}
-.tag-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.8rem; }
-.tag {
-  font-size:0.65rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-  padding:0.25rem 0.6rem; border-radius:3px;
-  background:rgba(26,122,74,0.15); color:var(--green-light);
-  border:1px solid rgba(26,122,74,0.25);
-}
-.tag.yellow { background:rgba(245,197,24,0.1); color:var(--yellow); border-color:rgba(245,197,24,0.2); }
-
-/* ===== SECTIONS ===== */
-section { position:relative; }
-.section-container { max-width:1300px; margin:0 auto; padding:6rem 5rem; }
-.section-eyebrow {
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.72rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
-  color:var(--green); margin-bottom:0.8rem;
-  display:flex; align-items:center; gap:0.8rem;
-}
-.section-eyebrow::before { content:'//'; color:var(--green-light); }
-.section-title {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(2rem,3.5vw,3.2rem); font-weight:700; line-height:1.1; margin-bottom:1rem;
-}
-.section-title .accent { color:var(--green); }
-.section-title .yellow { color:var(--yellow); font-style:italic; }
-.section-sub { font-size:1rem; line-height:1.75; color:var(--text-dim); max-width:620px; margin-bottom:3.5rem; }
-
-/* BG ALTERNATION */
-#about { background:var(--off-white); }
-#freelance { background:var(--black); color:var(--white); }
-#freelance .section-title { color:var(--white); }
-#freelance .section-sub { color:rgba(255,255,255,0.55); }
-#paid-ads { background:var(--white); }
-#seo { background:var(--green-pale); }
-#research { background:var(--black); color:var(--white); }
-#research .section-title { color:var(--white); }
-#research .section-sub { color:rgba(255,255,255,0.55); }
-#skills { background:var(--white); }
-#experience { background:var(--off-white); }
-#testimonials { background:var(--black); color:var(--white); }
-#testimonials .section-title { color:var(--white); }
-#testimonials .section-sub { color:rgba(255,255,255,0.5); }
-#contact { background:var(--white); }
-
-/* ===== ABOUT ===== */
-.about-grid { display:grid; grid-template-columns:340px 1fr; gap:5rem; align-items:start; }
-.about-card {
-  background:var(--white); border:1px solid var(--border-dark);
-  border-radius:12px; padding:2rem; position:sticky; top:90px; box-shadow:var(--shadow);
-}
-.about-photo {
-  width:100%; aspect-ratio:1; border-radius:8px; overflow:hidden;
-  background:var(--green-pale); margin-bottom:1.5rem;
-  display:flex; align-items:center; justify-content:center;
-  border:2px solid var(--green-mid); position:relative;
-}
-.about-photo img { width:100%; height:100%; object-fit:cover; object-position:top; }
-.about-photo-placeholder {
-  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
-  color:var(--green); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-}
-.status-badge {
-  position:absolute; bottom:1rem; left:1rem; right:1rem;
-  background:var(--black); color:var(--white); border-radius:6px;
-  padding:0.6rem 0.8rem; display:flex; align-items:center; gap:0.5rem;
-  font-size:0.72rem; font-weight:600;
-}
-.status-dot { width:6px; height:6px; border-radius:50%; background:var(--green-light); flex-shrink:0; animation:pulse 2s infinite; }
-.info-item { display:flex; justify-content:space-between; align-items:center; padding:0.8rem 0; border-bottom:1px solid var(--border); }
-.info-item:last-child { border-bottom:none; }
-.info-key { font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-light); }
-.info-val { font-size:0.85rem; font-weight:500; color:var(--text); text-align:right; }
-.info-val.green { color:var(--green); font-weight:600; }
-.lang-pills { display:flex; gap:0.3rem; flex-wrap:wrap; justify-content:flex-end; }
-.lang-pill { font-size:0.68rem; font-weight:600; letter-spacing:0.06em; padding:0.15rem 0.5rem; border-radius:3px; background:var(--green-pale); color:var(--green); border:1px solid var(--green-mid); }
-
-.about-content {}
-.about-lead {
-  font-family:'Playfair Display',serif;
-  font-size:1.5rem; font-weight:400; line-height:1.65; color:var(--black); margin-bottom:2rem;
-  font-style:italic;
-}
-.about-body p { font-size:0.95rem; line-height:1.85; color:var(--text-dim); margin-bottom:1.2rem; }
-.skill-bars { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem; }
-.skill-item { background:var(--white); border:1px solid var(--border-dark); border-radius:8px; padding:1rem 1.2rem; transition:border-color 0.2s; }
-.skill-item:hover { border-color:var(--green); }
-.skill-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; }
-.skill-name-text { font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-dim); }
-.skill-pct { font-size:0.72rem; font-weight:700; color:var(--green); }
-.skill-track { height:3px; background:var(--border-dark); border-radius:2px; overflow:hidden; }
-.skill-fill { height:100%; background:linear-gradient(to right, var(--green-dark), var(--green-light)); border-radius:2px; width:0; transition:width 1.5s cubic-bezier(0.4,0,0.2,1); }
-
-/* ===== FREELANCE SECTION ===== */
-.freelance-highlight {
-  display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:4rem;
-}
-.fh-card {
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-  border-radius:12px; padding:1.8rem; position:relative; overflow:hidden; text-align:center;
-  transition:all 0.3s;
-}
-.fh-card:hover { background:rgba(255,255,255,0.07); border-color:rgba(26,122,74,0.4); transform:translateY(-3px); }
-.fh-card::before {
-  content:''; position:absolute; top:0; left:0; right:0; height:3px;
-  background:linear-gradient(to right, var(--green), var(--green-light));
-}
-.fh-card.yellow-top::before { background:linear-gradient(to right, var(--yellow), var(--yellow-light)); }
-.fh-num {
-  font-family:'Playfair Display',serif; font-size:3rem; font-weight:900;
-  color:var(--green-light); line-height:1; margin-bottom:0.5rem;
-}
-.fh-card.yellow-top .fh-num { color:var(--yellow); }
-.fh-label { font-size:0.78rem; font-weight:500; color:rgba(255,255,255,0.5); letter-spacing:0.06em; }
-.freelance-timeline { position:relative; padding-left:2.5rem; }
-.freelance-timeline::before {
-  content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
-  background:linear-gradient(to bottom, var(--green), rgba(46,204,113,0.1));
-}
-.fl-item { position:relative; padding:0 0 3rem 2rem; opacity:0; transform:translateX(-15px); transition:all 0.5s; }
-.fl-item.visible { opacity:1; transform:translateX(0); }
-.fl-dot {
-  position:absolute; left:-6px; top:5px;
-  width:14px; height:14px; border-radius:50%;
-  background:var(--black); border:2px solid var(--green);
-  transition:all 0.3s;
-}
-.fl-item:hover .fl-dot { background:var(--green); box-shadow:0 0 15px rgba(46,204,113,0.5); }
-.fl-period {
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.68rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--green-light); margin-bottom:0.5rem;
-}
-.fl-title { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--white); margin-bottom:0.8rem; }
-.fl-desc { font-size:0.88rem; line-height:1.8; color:rgba(255,255,255,0.55); margin-bottom:1rem; max-width:700px; }
-.fl-achievements { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
-.fl-achievements li {
-  font-size:0.85rem; color:rgba(255,255,255,0.5);
-  display:flex; align-items:flex-start; gap:0.6rem; line-height:1.5;
-}
-.fl-achievements li::before { content:'→'; color:var(--green-light); flex-shrink:0; font-weight:600; }
-
-/* ===== PAID ADS ===== */
-.ads-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:4rem; }
-.ads-card {
-  border:1px solid var(--border-dark); border-radius:12px; padding:2rem;
-  position:relative; overflow:hidden; transition:all 0.3s;
-  background:var(--white); box-shadow:var(--shadow);
-}
-.ads-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--green); }
-.ads-card::before {
-  content:''; position:absolute; top:0; left:0; right:0; height:3px;
-  background:linear-gradient(to right, var(--green-dark), var(--green-light));
-}
-.ads-card.meta::before { background:linear-gradient(to right, #1877F2, #42A5F5); }
-.ads-card.google::before { background:linear-gradient(to right, #EA4335, #FBBC04, #34A853, #4285F4); }
-.ads-card.tiktok::before { background:linear-gradient(to right, #010101, #69C9D0); }
-.ads-icon { font-size:2rem; margin-bottom:1rem; }
-.ads-title { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--black); margin-bottom:0.5rem; }
-.ads-subtitle { font-size:0.78rem; color:var(--text-light); font-weight:500; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:1.2rem; }
-.ads-metrics { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-bottom:1.2rem; }
-.metric-box { background:var(--off-white); border-radius:8px; padding:0.8rem; text-align:center; }
-.metric-val { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--green); }
-.metric-key { font-size:0.65rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-light); }
-.ads-list { list-style:none; display:flex; flex-direction:column; gap:0.4rem; }
-.ads-list li { font-size:0.83rem; color:var(--text-dim); display:flex; gap:0.5rem; }
-.ads-list li::before { content:'✓'; color:var(--green); font-weight:700; flex-shrink:0; }
-.ads-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; margin-top:4rem; padding-top:4rem; border-top:1px solid var(--border-dark); }
-.ads-detail-title { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--black); margin-bottom:1.5rem; }
-.process-steps { display:flex; flex-direction:column; gap:1.2rem; }
-.process-step { display:flex; gap:1.2rem; align-items:flex-start; }
-.step-num {
-  width:36px; height:36px; border-radius:50%; flex-shrink:0;
-  background:var(--green); color:var(--white);
-  display:flex; align-items:center; justify-content:center;
-  font-size:0.8rem; font-weight:700;
-}
-.step-content {}
-.step-title { font-size:0.9rem; font-weight:700; color:var(--black); margin-bottom:0.2rem; }
-.step-desc { font-size:0.83rem; color:var(--text-dim); line-height:1.5; }
-.kpi-table { width:100%; border-collapse:collapse; }
-.kpi-table th {
-  font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
-  color:var(--text-light); text-align:left; padding:0.8rem 1rem; border-bottom:2px solid var(--border-dark);
-}
-.kpi-table td { padding:0.8rem 1rem; font-size:0.88rem; border-bottom:1px solid var(--border); }
-.kpi-table tr:last-child td { border-bottom:none; }
-.kpi-table td:last-child { font-weight:600; color:var(--green); }
-.kpi-badge { display:inline-flex; align-items:center; gap:0.3rem; }
-.kpi-badge::before { content:'↑'; color:var(--green-light); }
-
-/* ===== SEO ===== */
-.seo-overview { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:4rem; }
-.seo-stat {
-  background:var(--white); border-radius:12px; padding:1.8rem;
-  border:1px solid rgba(26,122,74,0.2); text-align:center;
-  box-shadow:var(--shadow); transition:all 0.3s;
-}
-.seo-stat:hover { transform:translateY(-3px); border-color:var(--green); }
-.seo-stat-icon { font-size:2rem; margin-bottom:0.8rem; }
-.seo-stat-val { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--green); }
-.seo-stat-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-light); margin-top:0.3rem; }
-.seo-content { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
-.seo-block-title { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--black); margin-bottom:1.5rem; }
-.seo-feature-list { display:flex; flex-direction:column; gap:1rem; }
-.seo-feature {
-  display:flex; gap:1rem; padding:1.2rem;
-  background:var(--white); border:1px solid rgba(26,122,74,0.15);
-  border-radius:10px; transition:all 0.2s;
-}
-.seo-feature:hover { border-color:var(--green); transform:translateX(4px); }
-.seo-feature-icon {
-  width:40px; height:40px; flex-shrink:0; border-radius:8px;
-  background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:1rem;
-}
-.seo-feature-text {}
-.seo-feature-name { font-size:0.88rem; font-weight:700; color:var(--black); margin-bottom:0.3rem; }
-.seo-feature-desc { font-size:0.8rem; color:var(--text-dim); line-height:1.5; }
-.tools-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.8rem; }
-.tool-chip {
-  background:var(--green-pale); border:1px solid rgba(26,122,74,0.2);
-  border-radius:8px; padding:0.8rem 1rem;
-  font-size:0.82rem; font-weight:600; color:var(--green);
-  display:flex; align-items:center; gap:0.5rem;
-  transition:all 0.2s;
-}
-.tool-chip:hover { background:var(--green); color:var(--white); }
-
-/* ===== RESEARCH ===== */
-.research-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:4rem; }
-.research-card {
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-  border-radius:12px; padding:2rem; transition:all 0.3s;
-}
-.research-card:hover { background:rgba(255,255,255,0.07); border-color:rgba(46,204,113,0.3); }
-.research-icon { font-size:2.5rem; margin-bottom:1rem; }
-.research-cat {
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.65rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase;
-  color:var(--yellow); margin-bottom:0.6rem;
-}
-.research-title { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--white); margin-bottom:0.8rem; }
-.research-desc { font-size:0.85rem; line-height:1.75; color:rgba(255,255,255,0.5); }
-.research-tags { display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:1rem; }
-.research-tag {
-  font-size:0.65rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-  padding:0.25rem 0.6rem; border-radius:3px;
-  background:rgba(245,197,24,0.08); color:var(--yellow);
-  border:1px solid rgba(245,197,24,0.2);
-}
-.mba-highlight {
-  background:rgba(26,122,74,0.1); border:1px solid rgba(26,122,74,0.3);
-  border-radius:16px; padding:3rem; display:grid; grid-template-columns:1fr 1fr; gap:3rem;
-  align-items:center;
-}
-.mba-label { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--green-light); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.6rem; }
-.mba-title { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--white); margin-bottom:1rem; line-height:1.2; }
-.mba-desc { font-size:0.9rem; line-height:1.8; color:rgba(255,255,255,0.55); }
-.mba-pillars { display:flex; flex-direction:column; gap:0.8rem; }
-.mba-pillar {
-  display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem;
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px;
-}
-.pillar-icon { font-size:1.3rem; }
-.pillar-text { font-size:0.88rem; font-weight:600; color:rgba(255,255,255,0.7); }
-
-/* ===== SKILLS ===== */
-.skills-cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-.skill-cat-card {
-  background:var(--white); border:1px solid var(--border-dark);
-  border-radius:12px; padding:1.8rem; box-shadow:var(--shadow);
-  opacity:0; transform:translateY(15px); transition:opacity 0.5s,transform 0.5s,border-color 0.2s;
-}
-.skill-cat-card.visible { opacity:1; transform:translateY(0); }
-.skill-cat-card:hover { border-color:var(--green); }
-.skill-cat-icon-wrap {
-  width:44px; height:44px; border-radius:10px; background:var(--green-pale);
-  display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:1rem;
-}
-.skill-cat-title { font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--black); margin-bottom:1rem; }
-.skill-cat-list { list-style:none; display:flex; flex-direction:column; gap:0.45rem; }
-.skill-cat-list li { font-size:0.83rem; color:var(--text-dim); display:flex; gap:0.5rem; }
-.skill-cat-list li::before { content:'·'; color:var(--green); font-weight:900; flex-shrink:0; }
-
-/* ===== EXPERIENCE ===== */
-.timeline { position:relative; padding-left:2rem; }
-.timeline::before {
-  content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
-  background:linear-gradient(to bottom, var(--green), rgba(26,122,74,0.1));
-}
-.tl-item {
-  position:relative; padding:0 0 3.5rem 2.5rem;
-  opacity:0; transform:translateX(-15px); transition:all 0.5s;
-}
-.tl-item.visible { opacity:1; transform:translateX(0); }
-.tl-dot {
-  position:absolute; left:-6px; top:6px;
-  width:14px; height:14px; border-radius:50%;
-  background:var(--white); border:2px solid var(--green); transition:all 0.3s;
-}
-.tl-item:hover .tl-dot { background:var(--green); box-shadow:0 0 12px rgba(26,122,74,0.4); }
-.tl-date {
-  font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:500;
-  letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--white); background:var(--green);
-  display:inline-flex; padding:0.2rem 0.7rem; border-radius:3px; margin-bottom:0.4rem;
-}
-.tl-company { font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-light); margin-bottom:0.6rem; }
-.tl-role { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--black); margin-bottom:0.8rem; }
-.tl-desc { font-size:0.9rem; line-height:1.8; color:var(--text-dim); margin-bottom:1rem; max-width:700px; }
-.tl-tags { display:flex; gap:0.4rem; flex-wrap:wrap; }
-.tl-tag {
-  font-size:0.65rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-  padding:0.25rem 0.6rem; border-radius:3px;
-  background:var(--green-pale); color:var(--green); border:1px solid rgba(26,122,74,0.2);
-}
-
-/* ===== TESTIMONIALS ===== */
-.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-.testi-card {
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-  border-radius:12px; padding:2rem;
-  opacity:0; transform:translateY(15px); transition:all 0.5s;
-}
-.testi-card.visible { opacity:1; transform:translateY(0); }
-.testi-card:hover { background:rgba(255,255,255,0.07); border-color:rgba(46,204,113,0.3); }
-.quote { font-family:'Playfair Display',serif; font-size:3.5rem; color:var(--green-light); opacity:0.4; line-height:0.8; margin-bottom:1rem; }
-.testi-text { font-family:'Playfair Display',serif; font-size:0.98rem; font-weight:400; font-style:italic; color:rgba(255,255,255,0.75); line-height:1.7; margin-bottom:1.5rem; }
-.testi-author { display:flex; align-items:center; gap:0.8rem; }
-.testi-avatar {
-  width:40px; height:40px; border-radius:50%;
-  background:rgba(26,122,74,0.2); border:1px solid rgba(26,122,74,0.3);
-  display:flex; align-items:center; justify-content:center;
-  font-size:0.8rem; font-weight:700; color:var(--green-light); flex-shrink:0;
-}
-.testi-name { font-size:0.85rem; font-weight:700; color:var(--white); }
-.testi-role { font-size:0.75rem; color:rgba(255,255,255,0.4); }
-.add-testi {
-  border:1px dashed rgba(46,204,113,0.25) !important;
-  background:transparent !important;
-  display:flex !important; flex-direction:column !important;
-  align-items:center !important; justify-content:center !important;
-  cursor:pointer; min-height:220px;
-  opacity:1 !important; transform:none !important;
-}
-.add-testi:hover { border-color:var(--green-light) !important; }
-.add-testi p { font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--green-light); opacity:0.6; margin-top:0.8rem; transition:opacity 0.2s; }
-.add-testi:hover p { opacity:1; }
-
-/* ===== CONTACT ===== */
-.contact-wrap { display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; align-items:start; }
-.contact-info-block { display:flex; flex-direction:column; gap:1.5rem; }
-.contact-item { display:flex; gap:1rem; align-items:flex-start; }
-.contact-icon { width:44px; height:44px; border-radius:10px; background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; border:1px solid rgba(26,122,74,0.2); }
-.contact-label { font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-light); margin-bottom:0.2rem; }
-.contact-value { font-size:0.92rem; font-weight:500; color:var(--text); }
-.contact-value a { color:var(--green); text-decoration:none; }
-.contact-value a:hover { text-decoration:underline; }
-.social-row { display:flex; gap:0.8rem; margin-top:0.5rem; }
-.social-btn {
-  width:40px; height:40px; border-radius:8px; border:1px solid var(--border-dark);
-  display:flex; align-items:center; justify-content:center; font-size:0.85rem;
-  text-decoration:none; color:var(--text-dim); transition:all 0.2s;
-  font-weight:700;
-}
-.social-btn:hover { border-color:var(--green); color:var(--green); transform:translateY(-2px); }
-.contact-form-wrap {
-  background:var(--black); border-radius:16px; padding:2.5rem; box-shadow:var(--shadow-lg);
-}
-.form-title { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--white); margin-bottom:0.4rem; }
-.form-sub { font-size:0.83rem; color:rgba(255,255,255,0.4); margin-bottom:2rem; }
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
-.form-group { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1rem; }
-.form-label { font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); }
-.form-input, .form-textarea, .form-select {
-  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
-  border-radius:8px; padding:0.8rem 1rem;
-  font-family:'Space Grotesk',sans-serif; font-size:0.88rem;
-  color:var(--white); outline:none; transition:border-color 0.2s; width:100%;
-}
-.form-input::placeholder, .form-textarea::placeholder { color:rgba(255,255,255,0.25); }
-.form-input:focus, .form-textarea:focus, .form-select:focus { border-color:var(--green); }
-.form-textarea { resize:vertical; min-height:110px; }
-.form-select option { background:var(--black-soft); }
-.btn-whatsapp {
-  width:100%; display:flex; align-items:center; justify-content:center; gap:0.7rem;
-  background:#25D366; color:var(--white);
-  font-size:0.82rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
-  padding:1rem 2rem; border:none; border-radius:8px; cursor:pointer; transition:all 0.25s;
-}
-.btn-whatsapp:hover { background:#1ebe57; transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,0.3); }
-
-/* ===== FOOTER ===== */
-footer {
-  background:var(--black); padding:2.5rem 5rem;
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
-  border-top:1px solid rgba(255,255,255,0.06);
-}
-.footer-copy { font-size:0.8rem; color:rgba(255,255,255,0.35); }
-.footer-copy span { color:var(--green-light); }
-.footer-nav { display:flex; gap:2rem; }
-.footer-nav a {
-  font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-  color:rgba(255,255,255,0.3); text-decoration:none; transition:color 0.2s;
-}
-.footer-nav a:hover { color:var(--green-light); }
-
-/* ===== SCROLL TOP ===== */
-.scroll-top {
-  position:fixed; bottom:2rem; right:2rem;
-  width:42px; height:42px; border-radius:10px;
-  background:var(--green); color:var(--white);
-  display:flex; align-items:center; justify-content:center;
-  text-decoration:none; font-size:1rem; font-weight:700;
-  opacity:0; visibility:hidden; transition:all 0.3s; z-index:100;
-  box-shadow:0 4px 15px rgba(26,122,74,0.4);
-}
-.scroll-top.visible { opacity:1; visibility:visible; }
-.scroll-top:hover { background:var(--green-dark); transform:translateY(-2px); }
-
-/* ===== TOAST ===== */
-.toast {
-  position:fixed; bottom:2rem; left:50%;
-  transform:translateX(-50%) translateY(100px);
-  background:var(--black); border:1px solid rgba(46,204,113,0.3);
-  border-radius:8px; padding:0.8rem 1.5rem;
-  font-size:0.82rem; font-weight:600; color:var(--green-light);
-  z-index:9999; transition:transform 0.4s; pointer-events:none;
-  box-shadow:var(--shadow-lg);
-}
-.toast.show { transform:translateX(-50%) translateY(0); }
-
-/* ===== MODAL ===== */
-.modal-overlay {
-  display:none; position:fixed; inset:0;
-  background:rgba(0,0,0,0.7); z-index:8000;
-  align-items:center; justify-content:center; backdrop-filter:blur(8px);
-}
-.modal-overlay.active { display:flex; }
-.modal-box {
-  background:var(--white); border-radius:16px; padding:2.5rem;
-  width:90%; max-width:520px; max-height:85vh; overflow-y:auto;
-  animation:modalIn 0.3s ease; box-shadow:var(--shadow-lg);
-}
-.modal-title { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--black); margin-bottom:1.5rem; }
-.modal-close { float:right; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--text-light); margin-left:1rem; line-height:1; }
-.modal-close:hover { color:red; }
-.modal-group { margin-bottom:1rem; }
-.modal-label { font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-light); display:block; margin-bottom:0.4rem; }
-.modal-input {
-  background:var(--off-white); border:1px solid var(--border-dark);
-  border-radius:8px; padding:0.75rem 1rem;
-  font-family:'Space Grotesk',sans-serif; font-size:0.88rem;
-  color:var(--text); outline:none; transition:border-color 0.2s; width:100%;
-}
-.modal-input:focus { border-color:var(--green); }
-.modal-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
-
-/* ===== ANIMATIONS ===== */
-@keyframes modalIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
-@keyframes fadeInLeft { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)} }
-@keyframes fadeInRight { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
-@keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-
-.anim-left { animation:fadeInLeft 0.9s ease 0.2s both; }
-.anim-right { animation:fadeInRight 0.9s ease 0.4s both; }
-
-/* ===== RESPONSIVE ===== */
-@media(max-width:1100px){
-  nav{padding:1.2rem 2rem;}
-  nav.scrolled{padding:0.9rem 2rem;}
-  .nav-links,.nav-cta{display:none;}
-  .hamburger{display:flex;}
-  .hero{padding:7rem 2rem 3rem; grid-template-columns:1fr;}
-  .hero-right{display:none;}
-  .section-container{padding:4rem 2rem;}
-  footer{padding:2rem;}
-  .about-grid{grid-template-columns:1fr;}
-  .about-card{position:static;}
-  .freelance-highlight{grid-template-columns:repeat(2,1fr);}
-  .ads-grid{grid-template-columns:1fr 1fr;}
-  .ads-detail-grid{grid-template-columns:1fr;}
-  .seo-content{grid-template-columns:1fr;}
-  .seo-overview{grid-template-columns:repeat(2,1fr);}
-  .research-grid{grid-template-columns:1fr;}
-  .mba-highlight{grid-template-columns:1fr;}
-  .skills-cat-grid{grid-template-columns:1fr 1fr;}
-  .contact-wrap{grid-template-columns:1fr;}
-  .form-row{grid-template-columns:1fr;}
-  .modal-row{grid-template-columns:1fr;}
-  .hero-stats{gap:1.5rem;}
-}
-@media(max-width:640px){
-  .ads-grid{grid-template-columns:1fr;}
-  .testimonials-grid{grid-template-columns:1fr;}
-  .skills-cat-grid{grid-template-columns:1fr;}
-  .hero-name{font-size:2.8rem;}
-  .freelance-highlight{grid-template-columns:1fr 1fr;}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammed Sabith — Digital Marketer, SEO &amp; Business Relations</title>
+  <meta name="description" content="Muhammed Sabith is a digital marketer based in Abu Dhabi, UAE with 3+ years in SEO, Google Ads, Meta Ads, social media, and public &amp; business relations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-<!-- LOADER -->
-<div class="loader" id="loader">
-  <div class="loader-text">MS</div>
-  <div class="loader-bar"><div class="loader-fill"></div></div>
-</div>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobile-menu">
-  <button class="mobile-close" onclick="toggleMenu()">✕</button>
-  <a href="#about" onclick="toggleMenu()">About</a>
-  <a href="#freelance" onclick="toggleMenu()">Freelance</a>
-  <a href="#paid-ads" onclick="toggleMenu()">Paid Ads</a>
-  <a href="#seo" onclick="toggleMenu()">SEO</a>
-  <a href="#research" onclick="toggleMenu()">Research</a>
-  <a href="#skills" onclick="toggleMenu()">Skills</a>
-  <a href="#experience" onclick="toggleMenu()">Experience</a>
-  <a href="#contact" onclick="toggleMenu()">Contact</a>
-</div>
-
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#" class="nav-logo">Sabith<span class="dot">.</span></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#freelance">Freelance</a></li>
-    <li><a href="#paid-ads">Paid Ads</a></li>
-    <li><a href="#seo">SEO</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div style="display:flex;align-items:center;gap:1rem;">
-    <a href="#contact" class="nav-cta">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      WhatsApp
-    </a>
-    <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-
-<!-- ===== HERO ===== -->
-<section class="hero" id="home">
-  <div class="hero-bg-grid"></div>
-  <div class="hero-accent"></div>
-  <div class="hero-content anim-left">
-    <div class="hero-badge">Abu Dhabi, UAE · Open to Opportunities</div>
-    <h1 class="hero-name">
-      Muhammed<br>
-      <span class="green">Sabith</span>
-    </h1>
-    <div class="hero-title">
-      Digital Marketer <span class="sep">·</span>
-      SEO Specialist <span class="sep">·</span>
-      Public & Business Relations
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">Muhammed Sabith</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#ads">Ad results</a>
+        <a href="#seo">SEO results</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-right">
+        <a href="https://wa.me/971507033492" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta" id="nav-whatsapp">WhatsApp</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-    <p class="hero-desc">
-      Digital marketer with 3+ years of experience across SEO, paid advertising, social media and AI marketing automation. Currently at Takhlees Transactions LLC in Abu Dhabi, where I built strong UAE organic traffic through SEO — the company now ranks for related keywords and appears in AI search results.
-    </p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Hire Me
-      </a>
-      <a href="#paid-ads" class="btn-secondary">View Portfolio →</a>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <a href="#top" class="logo">Muhammed Sabith</a>
+      <button type="button" class="mobile-close" id="mobile-close" aria-label="Close menu">&times;</button>
     </div>
-    <div class="hero-stats">
-      <div><div class="stat-num" data-count="3" data-suffix="+">0</div><div class="stat-label">Years Experience</div></div>
-      <div><div class="stat-num" data-count="50" data-suffix="%">0</div><div class="stat-label">Organic Traffic Growth · Haadimedics</div></div>
-      <div><div class="stat-num" data-count="30" data-suffix="%">0</div><div class="stat-label">Enrolment Growth · Malabar College</div></div>
-      <div><div class="stat-num" data-count="3" data-suffix="">0</div><div class="stat-label">Languages · Arabic, English, Malayalam</div></div>
+    <nav class="mobile-links" aria-label="Mobile">
+      <a href="#work">Work</a>
+      <a href="#ads">Ad results</a>
+      <a href="#seo">SEO results</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mobile-meta">
+      <span>Abu Dhabi, UAE · Employment Visa</span>
+      <a href="mailto:ibnhafeezsabith@gmail.com">ibnhafeezsabith@gmail.com</a>
+      <a href="tel:+971507033492">+971 50 703 3492</a>
     </div>
   </div>
-  <div class="hero-right anim-right">
-    <div class="hero-card">
-      <div class="hero-card-label">⚡ Current Role</div>
-      <div class="hero-card-title">Digital Marketer · Public & Business Relations · Marketing Manager</div>
-      <div class="hero-card-desc">Takhlees Transactions LLC · Abu Dhabi, UAE · Since June 2025. SEO, paid ads, social media, PR and UAE government/PRO portal work.</div>
-      <div class="tag-row"><span class="tag">SEO</span><span class="tag">PR</span><span class="tag">PRO Portals</span></div>
-    </div>
-    <div class="hero-card">
-      <div class="hero-card-label">📈 Freelance Track Record</div>
-      <div class="hero-card-title">Freelance in India · Almost 10 Companies</div>
-      <div class="hero-card-desc">Managed marketing for almost 10 companies in total, mainly independently, coordinating directly with owners and sales teams.</div>
-      <div class="tag-row"><span class="tag yellow">Google Ads</span><span class="tag yellow">Meta Ads</span><span class="tag yellow">SEO</span></div>
-    </div>
-    <div class="hero-card">
-      <div class="hero-card-label">🎓 Education</div>
-      <div class="hero-card-title">MBA · Pondicherry University (Result Awaiting)</div>
-      <div class="hero-card-desc">BA English Literature, University of Calicut. Academic interests include technology ethics, philosophy and cultural studies.</div>
-      <div class="tag-row"><span class="tag">MBA</span><span class="tag">BA English Literature</span></div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== ABOUT ===== -->
-<section id="about">
-  <div class="section-container">
-    <div class="about-grid">
-      <div>
-        <div class="section-eyebrow">Profile</div>
-        <div class="about-card">
-          <div class="about-photo">
-            <img src="Digital Marketing freelancer.png.png" alt="Muhammed Sabith"
-                 onerror="this.style.display='none';document.getElementById('photo-ph').style.display='flex';">
-            <div class="about-photo-placeholder" id="photo-ph" style="display:none;">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>Photo</span>
-            </div>
-            <div class="status-badge">
-              <span class="status-dot"></span> Open to Opportunities
-            </div>
-          </div>
-          <div class="info-item"><span class="info-key">Name</span><span class="info-val">Muhammed Sabith</span></div>
-          <div class="info-item"><span class="info-key">Role</span><span class="info-val green">Digital Marketer · Public & Business Relations · Marketing Manager</span></div>
-          <div class="info-item"><span class="info-key">Company</span><span class="info-val">Takhlees Transactions LLC</span></div>
-          <div class="info-item"><span class="info-key">Location</span><span class="info-val">Abu Dhabi 🇦🇪</span></div>
-          <div class="info-item"><span class="info-key">Education</span><span class="info-val">MBA (result awaiting) · BA English Literature</span></div>
-          <div class="info-item"><span class="info-key">TOTAL EXP</span><span class="info-val green">3+ Years</span></div>
-          <div class="info-item">
-            <span class="info-key">Languages</span>
-            <div class="lang-pills"><span class="lang-pill">Arabic</span><span class="lang-pill">English</span><span class="lang-pill">Malayalam</span></div>
-          </div>
-          <div style="margin-top:1.5rem;">
-            <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;">Get In Touch</a>
-          </div>
-        </div>
-      </div>
-      <div class="about-content">
-        <div class="section-title">Digital Marketing with <span class="accent">Measurable</span> Results</div>
-        <p class="about-lead">SEO, paid ads and brand marketing — planned, executed and measured.</p>
-        <div class="about-body">
-          <p>I am a digital marketer with 3+ years of experience in SEO, Google Ads, Meta Ads, social media, email marketing and AI marketing automation. I currently work at Takhlees Transactions LLC in Abu Dhabi, handling digital marketing, public relations and business relations, including UAE government and PRO portal work such as MOHRE and ICP/GDRFA transactions, business setup and licensing.</p>
-          <p>Before this role, I worked in education, healthcare and agency marketing in India, and as a freelancer I managed marketing for almost 10 companies in total, mainly independently. At Haadimedics I increased organic website traffic by 50% through SEO, and at Malabar College my integrated campaigns helped increase student enrolment by more than 30%.</p>
-          <p>I hold a BA in English Literature from the University of Calicut, and my MBA from Pondicherry University is awaiting its result. I communicate in Arabic, English and Malayalam, which helps me work with diverse audiences in the UAE.</p>
-        </div>
-        <div class="skill-bars" style="margin-top:2rem;">
-          <div class="skill-item"><div class="skill-head"><span class="skill-name-text">SEO</span><span class="skill-pct">UAE keyword ranking + AI search results · Takhlees</span></div></div>
-          <div class="skill-item"><div class="skill-head"><span class="skill-name-text">Paid Advertising</span><span class="skill-pct">Google Ads & Meta Ads · budgets AED 1,000 current, 5,000–10,000 previous</span></div></div>
-          <div class="skill-item"><div class="skill-head"><span class="skill-name-text">Social Media & Content</span><span class="skill-pct">Campaign planning, content and reporting</span></div></div>
-          <div class="skill-item"><div class="skill-head"><span class="skill-name-text">AI Marketing Automation</span><span class="skill-pct">AI tools and prompt engineering</span></div></div>
-          <div class="skill-item"><div class="skill-head"><span class="skill-name-text">Public & Business Relations</span><span class="skill-pct">Clients, partners and government entities</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FREELANCE ===== -->
-<section id="freelance">
-  <div class="section-container">
-    <div class="section-eyebrow" style="color:var(--green-light);">Freelance Experience</div>
-    <h2 class="section-title" style="color:var(--white);">Independent <span style="color:var(--yellow);font-style:italic;">Freelance</span> Marketing</h2>
-    <p class="section-sub">As a freelancer in India, I managed marketing for almost 10 companies in total, mainly independently, and coordinated directly with company owners and sales teams.</p>
-    
-    <div class="freelance-highlight">
-      <div class="fh-card">
-        <div class="fh-num">Almost 10</div>
-        <div class="fh-label">Companies Managed in Total</div>
-      </div>
-      <div class="fh-card yellow-top">
-        <div class="fh-num">India</div>
-        <div class="fh-label">Freelance Base</div>
-      </div>
-      <div class="fh-card">
-        <div class="fh-num">Independent</div>
-        <div class="fh-label">Mainly Handled the Work Myself</div>
-      </div>
-      <div class="fh-card yellow-top">
-        <div class="fh-num">SEO · Ads · Social</div>
-        <div class="fh-label">Core Services</div>
-      </div>
-    </div>
-
-    <div class="freelance-timeline">
-      <div class="fl-item">
-        <div class="fl-dot"></div>
-        <div class="fl-period">Freelance · India</div>
-        <div class="fl-title">Digital Marketing Freelancer</div>
-        <p class="fl-desc">I managed marketing for almost 10 companies in total, mainly independently — planning campaigns, running ads and social media, working on SEO and reporting results directly to owners and sales teams.</p>
-        <ul class="fl-achievements">
-          <li>Managed digital marketing for almost 10 companies in total in India, mainly independently</li>
-          <li>Ran Google Ads and Meta Ads campaigns, including budgets, optimisation and performance reporting</li>
-          <li>Handled social media content, SEO and campaign planning for different types of businesses</li>
-          <li>Generated leads for sales teams to manage, even with limited ad budgets</li>
-          <li>Coordinated directly with company owners and sales teams on goals and results</li>
-        </ul>
-        <div style="margin-top:1.2rem;" class="tag-row">
-          <span class="tag">Google Ads</span><span class="tag">Meta Ads</span><span class="tag">SEO</span>
-          <span class="tag">Social Media</span><span class="tag">Content</span><span class="tag yellow">Lead Generation</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PAID ADS ===== -->
-<section id="paid-ads">
-  <div class="section-container">
-    <div class="section-eyebrow">Paid Advertising</div>
-    <h2 class="section-title">Paid <span class="accent">Ads</span> Expertise</h2>
-    <p class="section-sub">Hands-on experience managing Google Ads and Meta Ads campaigns — setup, budgets, optimisation and performance reporting. Current company ad budget: AED 1,000. Previous companies: 5,000–10,000.</p>
-    
-    <div class="ads-grid">
-      <div class="ads-card google">
-        <div class="ads-icon">🔍</div>
-        <div class="ads-title">Google Ads</div>
-        <div class="ads-subtitle">Search · PPC · Campaign Management</div>
-        <div class="ads-metrics">
-          <div class="metric-box"><div class="metric-val">AED 1,000</div><div class="metric-key">Current Company Budget</div></div>
-          <div class="metric-box"><div class="metric-val">5,000–10,000</div><div class="metric-key">Previous Company Budgets</div></div>
-        </div>
-        <ul class="ads-list">
-          <li>Search campaign strategy and keyword architecture</li>
-          <li>Conversion tracking & Google Tag Manager setup</li>
-          <li>Campaign optimisation and performance reporting</li>
-          <li>Remarketing and audience segmentation</li>
-          <li>Budget management and optimisation</li>
-          <li>A/B testing ad copy and landing pages</li>
-        </ul>
-      </div>
-      <div class="ads-card meta">
-        <div class="ads-icon">📘</div>
-        <div class="ads-title">Meta Ads</div>
-        <div class="ads-subtitle">Facebook · Instagram · Messenger</div>
-        <div class="ads-metrics">
-          <div class="metric-box"><div class="metric-val">Still Managing</div><div class="metric-key">Meta Ads Campaigns</div></div>
-          <div class="metric-box"><div class="metric-val">Lead Generation</div><div class="metric-key">For Sales Teams</div></div>
-        </div>
-        <ul class="ads-list">
-          <li>Facebook & Instagram campaign architecture</li>
-          <li>Custom and Lookalike Audience creation</li>
-          <li>Pixel setup and event tracking</li>
-          <li>Creative testing (static, video, carousel)</li>
-          <li>Retargeting funnel strategy (TOFU/MOFU/BOFU)</li>
-          <li>Catalog and dynamic product advertising</li>
-        </ul>
-      </div>
-      <div class="ads-card tiktok">
-        <div class="ads-icon">🤖</div>
-        <div class="ads-title">AI Marketing Automation</div>
-        <div class="ads-subtitle">AI Tools · Prompt Engineering · Automation</div>
-        <div class="ads-metrics">
-          <div class="metric-box"><div class="metric-val">AI Search</div><div class="metric-key">Appearing in AI Results · Takhlees</div></div>
-          <div class="metric-box"><div class="metric-val">3 Languages</div><div class="metric-key">Arabic · English · Malayalam</div></div>
-        </div>
-        <ul class="ads-list">
-          <li>AI tools for marketing automation and content workflows</li>
-          <li>Prompt engineering for campaign and content work</li>
-          <li>Email marketing and automation</li>
-          <li>Analytics with Google Analytics 4</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="ads-detail-grid">
-      <div>
-        <div class="ads-detail-title">My Campaign Management Process</div>
-        <div class="process-steps">
-          <div class="process-step">
-            <div class="step-num">1</div>
-            <div class="step-content">
-              <div class="step-title">Discovery & Goal Setting</div>
-              <div class="step-desc">Deep-dive into business objectives, target audience, competitive landscape, and KPI definition before touching any platform.</div>
-            </div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">2</div>
-            <div class="step-content">
-              <div class="step-title">Audience Research & Segmentation</div>
-              <div class="step-desc">Building detailed audience personas, custom audiences, lookalikes, and intent-based segments for precision targeting.</div>
-            </div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">3</div>
-            <div class="step-content">
-              <div class="step-title">Creative Strategy & Copy</div>
-              <div class="step-desc">Developing compelling ad creatives, hooks, and copy that resonate with UAE's multicultural audience across Arabic and English.</div>
-            </div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">4</div>
-            <div class="step-content">
-              <div class="step-title">Tracking & Attribution Setup</div>
-              <div class="step-desc">Configuring conversion tracking, pixels, UTM parameters, and analytics dashboards for full-funnel visibility.</div>
-            </div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">5</div>
-            <div class="step-content">
-              <div class="step-title">Optimization & Scaling</div>
-              <div class="step-desc">Continuous A/B testing, bid optimization, budget reallocation to winning ad sets, and systematic scaling of proven campaigns.</div>
-            </div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">6</div>
-            <div class="step-content">
-              <div class="step-title">Reporting & Strategic Review</div>
-              <div class="step-desc">Monthly performance reports with actionable insights, attribution analysis, and forward-looking strategic recommendations.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="ads-detail-title">Confirmed Results</div>
-        <table class="kpi-table">
-          <thead>
-            <tr>
-              <th>Result Area</th>
-              <th>Where</th>
-              <th>Result</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Organic Traffic Growth</td><td>SEO · Haadimedics</td><td><span class="kpi-badge">+50%</span></td></tr>
-            <tr><td>Student Enrolment Growth</td><td>Integrated Campaigns · Malabar College</td><td><span class="kpi-badge">+30% and more</span></td></tr>
-            <tr><td>UAE Keyword Ranking</td><td>SEO · Takhlees Transactions</td><td><span class="kpi-badge">Ranking for related keywords</span></td></tr>
-            <tr><td>AI Search Visibility</td><td>SEO · Takhlees Transactions</td><td><span class="kpi-badge">Appearing in AI search results</span></td></tr>
-            <tr><td>Current Ad Budget</td><td>Google Ads / Meta Ads</td><td><span class="kpi-badge">AED 1,000</span></td></tr>
-            <tr><td>Previous Ad Budgets</td><td>Google Ads / Meta Ads</td><td><span class="kpi-badge">5,000–10,000</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SEO ===== -->
-<section id="seo">
-  <div class="section-container">
-    <div class="section-eyebrow">Search Engine Optimization</div>
-    <h2 class="section-title">SEO <span class="accent">Strategy</span> & Execution</h2>
-    <p class="section-sub">SEO is my strongest area. At Takhlees Transactions in the UAE, I built strong organic traffic — the company now ranks for related keywords and appears in AI search results.</p>
-
-    <div class="seo-overview">
-      <div class="seo-stat"><div class="seo-stat-icon">📈</div><div class="seo-stat-val">+50%</div><div class="seo-stat-label">Organic Traffic · Haadimedics</div></div>
-      <div class="seo-stat"><div class="seo-stat-icon">🎓</div><div class="seo-stat-val">+30%</div><div class="seo-stat-label">Enrolment · Malabar College</div></div>
-      <div class="seo-stat"><div class="seo-stat-icon">🎯</div><div class="seo-stat-val">UAE Ranking</div><div class="seo-stat-label">Related Keywords · Takhlees</div></div>
-      <div class="seo-stat"><div class="seo-stat-icon">🤖</div><div class="seo-stat-val">AI Search</div><div class="seo-stat-label">Appearing in AI Results</div></div>
-    </div>
-
-    <div class="seo-content">
-      <div>
-        <div class="seo-block-title">What I Do in SEO</div>
-        <div class="seo-feature-list">
-          <div class="seo-feature">
-            <div class="seo-feature-icon">🔧</div>
-            <div class="seo-feature-text">
-              <div class="seo-feature-name">Technical SEO Audits</div>
-              <div class="seo-feature-desc">Comprehensive crawl analysis, Core Web Vitals optimization, schema markup, XML sitemaps, robots.txt, and indexation fixes.</div>
-            </div>
-          </div>
-          <div class="seo-feature">
-            <div class="seo-feature-icon">🔑</div>
-            <div class="seo-feature-text">
-              <div class="seo-feature-name">Keyword Research & Strategy</div>
-              <div class="seo-feature-desc">Deep keyword opportunity mapping in both English and Arabic — covering informational, commercial, and local search intent across UAE markets.</div>
-            </div>
-          </div>
-          <div class="seo-feature">
-            <div class="seo-feature-icon">✍️</div>
-            <div class="seo-feature-text">
-              <div class="seo-feature-name">On-Page Optimization</div>
-              <div class="seo-feature-desc">Title tags, meta descriptions, heading structure, internal linking, content optimization, and entity-based SEO aligned with E-E-A-T principles.</div>
-            </div>
-          </div>
-          <div class="seo-feature">
-            <div class="seo-feature-icon">🔗</div>
-            <div class="seo-feature-text">
-              <div class="seo-feature-name">Off-Page & Link Building</div>
-              <div class="seo-feature-desc">White-hat link acquisition, digital PR strategies, guest posting, and local citations to build domain authority across UAE businesses.</div>
-            </div>
-          </div>
-          <div class="seo-feature">
-            <div class="seo-feature-icon">📍</div>
-            <div class="seo-feature-text">
-              <div class="seo-feature-name">Local SEO (UAE Focus)</div>
-              <div class="seo-feature-desc">Google Business Profile optimization, local citation building, NAP consistency, and geo-targeted content for Abu Dhabi and Dubai markets.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="seo-block-title">Tools & Technologies</div>
-        <div class="tools-grid" style="margin-bottom:2rem;">
-          <div class="tool-chip">📊 Google Analytics 4</div>
-          <div class="tool-chip">🔑 SEMrush</div>
-          <div class="tool-chip">🔍 Google Ads</div>
-          <div class="tool-chip">📘 Meta Ads Manager</div>
-          <div class="tool-chip">✉️ Mailchimp</div>
-          <div class="tool-chip">📱 Hootsuite</div>
-          <div class="tool-chip">🎨 Canva</div>
-          <div class="tool-chip">🤝 HubSpot</div>
-        </div>
-        <div class="seo-block-title" style="font-size:1.2rem;">Arabic & Bilingual SEO</div>
-        <div class="seo-feature">
-          <div class="seo-feature-icon">🌍</div>
-          <div class="seo-feature-text">
-            <div class="seo-feature-name">UAE's Unique Multilingual SEO Landscape</div>
-            <div class="seo-feature-desc">I communicate in Arabic, English and Malayalam, which helps me plan keyword research and content for the UAE's diverse audience in Abu Dhabi and Dubai.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== RESEARCH ===== -->
-<section id="research">
-  <div class="section-container">
-    <div class="section-eyebrow" style="color:var(--green-light);">Research & Thought</div>
-    <h2 class="section-title">Technology, <span style="color:var(--yellow);font-style:italic;">Ethics</span> & Philosophy</h2>
-    <p class="section-sub">Beyond marketing, I engage deeply with the philosophical and ethical dimensions of the digital age — exploring how technology reshapes culture, identity, and human values.</p>
-
-    <div class="research-grid">
-      <div class="research-card">
-        <div class="research-icon">⚖️</div>
-        <div class="research-cat">Technology Ethics</div>
-        <div class="research-title">Digital Ethics in the Age of AI & Algorithmic Decision-Making</div>
-        <div class="research-desc">Exploring the moral responsibilities of platforms, marketers, and technologists as AI systems increasingly influence human behavior, purchasing decisions, and public discourse. How do we build ethical digital ecosystems that respect autonomy and dignity?</div>
-        <div class="research-tags"><span class="research-tag">AI Ethics</span><span class="research-tag">Algorithmic Bias</span><span class="research-tag">Digital Rights</span></div>
-      </div>
-      <div class="research-card">
-        <div class="research-icon">🕌</div>
-        <div class="research-cat">Culture & Religion</div>
-        <div class="research-title">Technology Adoption in Religious-Cultural Societies: The Gulf Context</div>
-        <div class="research-desc">Examining how Islamic cultural values, traditional community structures, and rapid technological disruption coexist and clash in the Gulf region. What does authentic digital presence mean for institutions rooted in faith and tradition?</div>
-        <div class="research-tags"><span class="research-tag">Islamic Ethics</span><span class="research-tag">Gulf Culture</span><span class="research-tag">Digital Society</span></div>
-      </div>
-      <div class="research-card">
-        <div class="research-icon">🧠</div>
-        <div class="research-cat">Philosophy of Mind</div>
-        <div class="research-title">Attention as a Resource: Philosophy of Digital Distraction & Focus</div>
-        <div class="research-desc">A philosophical inquiry into how social media platforms and notification-driven economies commodify human attention — drawing on phenomenology, cognitive science, and Stoic philosophy to propose frameworks for mindful technology use.</div>
-        <div class="research-tags"><span class="research-tag">Phenomenology</span><span class="research-tag">Attention Economy</span><span class="research-tag">Stoicism</span></div>
-      </div>
-      <div class="research-card">
-        <div class="research-icon">📡</div>
-        <div class="research-cat">Digital Anthropology</div>
-        <div class="research-title">Identity Construction in the Age of Social Media: UAE Youth Perspectives</div>
-        <div class="research-desc">Researching how young people in multicultural UAE navigate their digital and physical identities — balancing traditional expectations with global, hyperconnected self-expression across platforms like TikTok, Instagram, and Snapchat.</div>
-        <div class="research-tags"><span class="research-tag">Digital Identity</span><span class="research-tag">UAE Youth</span><span class="research-tag">Cultural Hybridity</span></div>
-      </div>
-    </div>
-
-    <div class="mba-highlight">
-      <div>
-        <div class="mba-label">Education · Pondicherry University</div>
-        <div class="mba-title">MBA — Result Awaiting</div>
-        <div class="mba-desc">My MBA at Pondicherry University is awaiting its result. My academic interests include technology ethics, philosophy and the relationship between modern technology and cultural values — perspectives I bring to digital strategy and communication.</div>
-      </div>
-      <div class="mba-pillars">
-        <div class="mba-pillar"><span class="pillar-icon">🔬</span><span class="pillar-text">Interests: Technology Ethics & Digital Culture</span></div>
-        <div class="mba-pillar"><span class="pillar-icon">📚</span><span class="pillar-text">Literature: Technology Ethics, Islamic Philosophy</span></div>
-        <div class="mba-pillar"><span class="pillar-icon">🌏</span><span class="pillar-text">Study Region: Gulf Cooperation Council (GCC)</span></div>
-        <div class="mba-pillar"><span class="pillar-icon">🎓</span><span class="pillar-text">MBA · Pondicherry University, India (result awaiting)</span></div>
-        <div class="mba-pillar"><span class="pillar-icon">✍️</span><span class="pillar-text">BA English Literature · University of Calicut</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SKILLS ===== -->
-<section id="skills">
-  <div class="section-container">
-    <div class="section-eyebrow">Capabilities</div>
-    <h2 class="section-title">Skills & <span class="accent">Expertise</span></h2>
-    <p class="section-sub">Skills built through 3+ years of hands-on work across SEO, paid ads, social media, PR and business relations.</p>
-    <div class="skills-cat-grid">
-      <div class="skill-cat-card"><div class="skill-cat-icon-wrap">📊</div><div class="skill-cat-title">Paid Advertising</div><ul class="skill-cat-list"><li>Google Ads (Search, Display, Shopping, YouTube)</li><li>Meta Ads Manager (Facebook & Instagram)</li><li>Campaign Setup, Optimisation & Reporting</li><li>Lead Generation Campaigns</li><li>Retargeting & Lookalike Audiences</li><li>Performance Max Campaigns</li><li>Budget Management & Bid Strategy</li></ul></div>
-      <div class="skill-cat-card"><div class="skill-cat-icon-wrap">🔍</div><div class="skill-cat-title">SEO & SEM</div><ul class="skill-cat-list"><li>Technical SEO Audits</li><li>Keyword Research (EN & AR)</li><li>On-Page & Off-Page SEO</li><li>Local SEO — UAE/GCC Focus</li><li>Link Building Strategies</li><li>Core Web Vitals Optimization</li><li>Schema Markup & Structured Data</li><li>Bilingual SEO (Arabic + English)</li></ul></div>
-      <div class="skill-cat-card"><div class="skill-cat-icon-wrap">📱</div><div class="skill-cat-title">Social Media</div><ul class="skill-cat-list"><li>Instagram, Facebook, LinkedIn, X</li><li>Content Calendar Development</li><li>Community Building & Engagement</li><li>Influencer Collaboration Strategy</li><li>Social Analytics & Reporting</li><li>Paid Social Campaign Integration</li><li>Brand Voice Development</li></ul></div>
-      <div class="skill-cat-card"><div class="skill-cat-icon-wrap">🌐</div><div class="skill-cat-title">Web & Content</div><ul class="skill-cat-list"><li>Website Content & SEO Updates</li><li>Landing Page Optimization</li><li>Conversion Rate Optimization (CRO)</li><li>Email Marketing & Automation</li><li>Copywriting (Arabic & English)</li><li>Content Strategy & Planning</li><li>AI-Assisted Content Workflows</li></ul></div>
-      <div class="skill-cat-card"><div class="skill-cat-icon-wrap">⚙️</div><div class="skill-cat-title">Analytics & Tools</div><ul class="skill-cat-list"><li>Google Analytics 4 & Search Console</li><li>SEMrush</li><li>Meta Business Suite</li><li>Google Tag Manager</li><li>HubSpot</li><li>Mailchimp & Hootsuite</li><li>Canva</li><li>A/B Testing Frameworks</li></ul></div>
-      <div class="skill-cat-card"><div class="skill-cat-icon-wrap">🤝</div><div class="skill-cat-title">Relations & Research</div><ul class="skill-cat-list"><li>Multi-client Project Management</li><li>Stakeholder Communication</li><li>Public & Business Relations</li><li>Trilingual Communication</li><li>Academic Research Methodology</li><li>Technology Ethics & Philosophy</li><li>Cultural Intelligence (UAE/GCC)</li><li>UAE Government / PRO Portals (MOHRE, ICP/GDRFA)</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== EXPERIENCE ===== -->
-<section id="experience">
-  <div class="section-container">
-    <div class="section-eyebrow">Career Path</div>
-    <h2 class="section-title">Professional <span class="accent">Experience</span></h2>
-    <p class="section-sub">3+ years across the UAE and India — digital marketing, SEO, social media, public relations and business relations.</p>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">June 2025 – Present</div>
-        <div class="tl-company">Takhlees Transactions LLC · Abu Dhabi, UAE</div>
-        <div class="tl-role">Digital Marketer · Public & Business Relations · Marketing Manager</div>
-        <p class="tl-desc">Handling digital marketing, public relations and business relations for a UAE government transactions and business services company. Built strong UAE organic traffic through SEO — the company now ranks for related keywords and appears in AI search results. Also working with UAE government/PRO portals including MOHRE and ICP/GDRFA, business setup and licensing.</p>
-        <div class="tl-tags"><span class="tl-tag">SEO</span><span class="tl-tag">Google Ads</span><span class="tl-tag">Meta Ads</span><span class="tl-tag">PR</span><span class="tl-tag">PRO Portals</span><span class="tl-tag">Business Setup</span></div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">May 2024 – June 2025</div>
-        <div class="tl-company">Malabar College of Science and Skills · India</div>
-        <div class="tl-role">Marketing Manager · Business Analyst · Educator</div>
-        <p class="tl-desc">Planned and ran integrated marketing campaigns that helped increase student enrolment by more than 30%. Work included market research, KPI analysis, social media, SEO and content marketing, and mentoring students in digital marketing and AI applications.</p>
-        <div class="tl-tags"><span class="tl-tag">Integrated Campaigns</span><span class="tl-tag">SEO</span><span class="tl-tag">Social Media</span><span class="tl-tag">Education</span></div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">June 2023 – July 2024</div>
-        <div class="tl-company">Haadimedics · India</div>
-        <div class="tl-role">Digital Marketing Manager</div>
-        <p class="tl-desc">Handled SEO and digital marketing campaigns and increased organic website traffic by 50%. Also managed Google Ads PPC and social media campaigns, data-driven content plans and performance monitoring.</p>
-        <div class="tl-tags"><span class="tl-tag">SEO</span><span class="tl-tag">Google Ads</span><span class="tl-tag">Social Media</span><span class="tl-tag">Healthcare</span></div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">May 2023 – June 2024</div>
-        <div class="tl-company">Dcode Plus · India</div>
-        <div class="tl-role">Social Media Manager & Digital Marketer</div>
-        <p class="tl-desc">Created platform-tailored content across Instagram, Facebook, X/Twitter and LinkedIn, handled social analytics and online public relations, and ran seasonal campaigns.</p>
-        <div class="tl-tags"><span class="tl-tag">Social Media</span><span class="tl-tag">Content</span><span class="tl-tag">Online PR</span></div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">Freelance · India</div>
-        <div class="tl-company">Independent Freelance</div>
-        <div class="tl-role">Digital Marketing Freelancer</div>
-        <p class="tl-desc">Managed marketing for almost 10 companies in total, mainly independently — SEO, Google Ads, Meta Ads, social media and lead generation, coordinating directly with owners and sales teams.</p>
-        <div class="tl-tags"><span class="tl-tag">Google Ads</span><span class="tl-tag">Meta Ads</span><span class="tl-tag">SEO</span><span class="tl-tag">Social Media</span><span class="tl-tag">Lead Generation</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONTACT ===== -->
-<section id="contact">
-  <div class="section-container">
-    <div class="section-eyebrow">Get In Touch</div>
-    <h2 class="section-title">Let's <span class="accent">Work</span> Together</h2>
-    <p class="section-sub">Open to opportunities in digital marketing, SEO, social media, performance marketing and public/business relations. Based in Abu Dhabi, on an Employment Visa, with a one-month notice period.</p>
-    <div class="contact-wrap">
-      <div class="contact-info-block">
-        <div class="contact-item">
-          <div class="contact-icon">✉️</div>
-          <div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:ibnhafeezsabith@gmail.com">ibnhafeezsabith@gmail.com</a></div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">📞</div>
-          <div><div class="contact-label">Phone / WhatsApp</div><div class="contact-value"><a href="tel:+971507033492">+971 50 703 3492</a></div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">📍</div>
-          <div><div class="contact-label">Location</div><div class="contact-value">Abu Dhabi, UAE 🇦🇪</div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">🌐</div>
-          <div><div class="contact-label">Languages</div><div class="contact-value">Arabic · English · Malayalam</div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">💼</div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
           <div>
-            <div class="contact-label">Expertise</div>
-            <div class="contact-value" style="margin-top:0.4rem;">
-              <div class="tag-row" style="flex-wrap:wrap;gap:0.4rem;">
-                <span style="font-size:0.72rem;font-weight:600;padding:0.3rem 0.7rem;border-radius:5px;background:var(--green-pale);color:var(--green);border:1px solid rgba(26,122,74,0.2);">Google Ads</span>
-                <span style="font-size:0.72rem;font-weight:600;padding:0.3rem 0.7rem;border-radius:5px;background:var(--green-pale);color:var(--green);border:1px solid rgba(26,122,74,0.2);">Meta Ads</span>
-                <span style="font-size:0.72rem;font-weight:600;padding:0.3rem 0.7rem;border-radius:5px;background:var(--yellow-pale);color:#856404;border:1px solid rgba(245,197,24,0.3);">SEO</span>
-                <span style="font-size:0.72rem;font-weight:600;padding:0.3rem 0.7rem;border-radius:5px;background:var(--green-pale);color:var(--green);border:1px solid rgba(26,122,74,0.2);">Social Media</span>
-                <span style="font-size:0.72rem;font-weight:600;padding:0.3rem 0.7rem;border-radius:5px;background:var(--yellow-pale);color:#856404;border:1px solid rgba(245,197,24,0.3);">Strategy</span>
+            <p class="hero-location">Abu Dhabi, UAE · Open to opportunities</p>
+            <h1>Muhammed Sabith</h1>
+            <p class="hero-lead">Digital marketer specializing in SEO, Google &amp; Meta Ads, social media, and public &amp; business relations.</p>
+            <p class="hero-bio">
+              Over the past 3+ years I have worked in corporate services, healthcare, education, and freelance marketing across the UAE and India. Currently at Takhlees Transactions LLC in Abu Dhabi, handling digital marketing, PR, business relations, and UAE government/PRO portal work.
+            </p>
+            <div class="hero-actions">
+              <a href="#work" class="btn btn-primary" id="hero-work">See my work</a>
+              <a href="mailto:ibnhafeezsabith@gmail.com" class="link-subtle" id="hero-email">ibnhafeezsabith@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="hero-portrait-wrap">
+            <div class="hero-portrait">
+              <img src="assets/portrait-sabith.webp?v=3" width="900" height="1019" alt="Muhammed Sabith">
+            </div>
+            <div class="hero-portrait-note">
+              <span class="portrait-status"><span class="status-dot" aria-hidden="true"></span>Abu Dhabi, UAE</span>
+              <span>AR · EN · ML</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts-row">
+          <div class="fact">
+            <span class="fact-num">3+ years</span>
+            <span class="fact-label">Digital marketing in UAE &amp; India</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">+50%</span>
+            <span class="fact-label">Organic traffic growth at Haadimedics</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">30%+</span>
+            <span class="fact-label">Enrolment growth at Malabar College</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">~10</span>
+            <span class="fact-label">Companies handled independently as freelancer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK — REAL LIVE WEBSITE SCREENSHOTS -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Selected work</h2>
+          <p class="section-desc">Screenshots captured directly from the live websites of companies I have worked with, alongside the scope and outcomes from my CV.</p>
+        </div>
+
+        <div class="work-list">
+          <!-- TAKHLEES TRANSACTIONS LLC -->
+          <article class="work-item">
+            <div class="work-copy">
+              <p class="work-meta">June 2025 – Present · Abu Dhabi, UAE</p>
+              <h3 class="work-title">Takhlees Transactions LLC</h3>
+              <p class="work-role">Digital Marketer · Public &amp; Business Relations · Marketing Manager</p>
+              <p class="work-desc">
+                Handling digital marketing, public relations, and business relations for a UAE government transactions and business setup firm. Work also covers UAE government/PRO portals including MOHRE and ICP/GDRFA, licensing, and running Google Ads and Meta Ads on an AED 1,000 budget.
+              </p>
+              <p class="work-result">
+                <strong>Outcome:</strong> Built strong UAE organic traffic through SEO — the company now ranks for related keywords and appears in AI search results.
+              </p>
+              <div class="work-links">
+                <a href="https://taklhees-frontend.vercel.app/ae" target="_blank" rel="noopener noreferrer" class="work-live-link">taklhees-frontend.vercel.app/ae ↗</a>
+                <a href="https://takhleesbusiness.com" target="_blank" rel="noopener noreferrer" class="link-subtle">takhleesbusiness.com ↗</a>
+              </div>
+            </div>
+
+            <div class="work-media">
+              <div class="shot-tabs" role="tablist" aria-label="Takhlees pages">
+                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
+                  data-src="assets/takhlees-home.webp"
+                  data-alt="Screenshot of Takhlees Business homepage on taklhees-frontend.vercel.app/ae"
+                  data-url="taklhees-frontend.vercel.app/ae"
+                  data-caption="Capture — taklhees-frontend.vercel.app/ae homepage">Homepage</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false"
+                  data-src="assets/takhlees-impact.webp"
+                  data-alt="Screenshot of Takhlees Business Impact in Numbers section"
+                  data-url="taklhees-frontend.vercel.app/ae#impact"
+                  data-caption="Capture — Our Impact in Numbers (20+ branches, 500+ collaborations, 100K+ customers)">Impact</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false"
+                  data-src="assets/takhlees-services.webp"
+                  data-alt="Screenshot of Takhlees Business services page"
+                  data-url="taklhees-frontend.vercel.app/ae/services"
+                  data-caption="Capture — Corporate services, licensing &amp; PRO solutions page">Services</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false"
+                  data-src="assets/takhlees-blog.webp"
+                  data-alt="Screenshot of Takhlees Business insights and blog page"
+                  data-url="taklhees-frontend.vercel.app/ae/blog"
+                  data-caption="Capture — UAE Business Insights &amp; Updates blog">Blog</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false"
+                  data-src="assets/takhlees-branches.webp"
+                  data-alt="Screenshot of Takhlees Business branches page"
+                  data-url="taklhees-frontend.vercel.app/ae/branches"
+                  data-caption="Capture — UAE branch network page">Branches</button>
+              </div>
+              <button type="button" class="shot-frame" data-caption="Capture — taklhees-frontend.vercel.app/ae homepage" aria-label="Enlarge Takhlees screenshot">
+                <div class="shot-bar">
+                  <span class="shot-bar-url">taklhees-frontend.vercel.app/ae</span>
+                  <span class="shot-bar-hint">Click to enlarge</span>
+                </div>
+                <div class="shot-img-wrap">
+                  <img src="assets/takhlees-home.webp" alt="Screenshot of Takhlees Business homepage on taklhees-frontend.vercel.app/ae">
+                </div>
+              </button>
+              <p class="shot-caption">Capture — taklhees-frontend.vercel.app/ae homepage</p>
+            </div>
+          </article>
+
+          <!-- MALABAR COLLEGE -->
+          <article class="work-item">
+            <div class="work-copy">
+              <p class="work-meta">May 2024 – June 2025 · India</p>
+              <h3 class="work-title">Malabar College of Science and Skills</h3>
+              <p class="work-role">Marketing Manager · Business Analyst · Educator</p>
+              <p class="work-desc">
+                Planned and executed integrated admission campaigns combining market research, KPI analysis, social media, SEO, and content marketing. Also taught and mentored students in digital marketing and practical AI applications.
+              </p>
+              <p class="work-result">
+                <strong>Outcome:</strong> Integrated campaigns helped increase student enrolment by more than 30%.
+              </p>
+              <div class="work-links">
+                <a href="https://malabarcollege.com" target="_blank" rel="noopener noreferrer" class="work-live-link">malabarcollege.com ↗</a>
+              </div>
+            </div>
+
+            <div class="work-media">
+              <div class="shot-tabs" role="tablist" aria-label="Malabar College pages">
+                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
+                  data-src="assets/malabar-home.webp"
+                  data-alt="Live screenshot of Malabar College of Science and Skills homepage"
+                  data-url="malabarcollege.com"
+                  data-caption="Live capture — malabarcollege.com homepage (Dec 2026)">Homepage</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false"
+                  data-src="assets/malabar-about.webp"
+                  data-alt="Live screenshot of Malabar College overview section"
+                  data-url="malabarcollege.com/#about"
+                  data-caption="Live capture — Institution overview section">About section</button>
+              </div>
+              <button type="button" class="shot-frame" data-caption="Live capture — malabarcollege.com homepage (Dec 2026)" aria-label="Enlarge Malabar College screenshot">
+                <div class="shot-bar">
+                  <span class="shot-bar-url">malabarcollege.com</span>
+                  <span class="shot-bar-hint">Click to enlarge</span>
+                </div>
+                <div class="shot-img-wrap">
+                  <img src="assets/malabar-home.webp" alt="Live screenshot of Malabar College of Science and Skills homepage">
+                </div>
+              </button>
+              <p class="shot-caption">Live capture — malabarcollege.com homepage (Dec 2026)</p>
+            </div>
+          </article>
+
+          <!-- HAADIMEDICS -->
+          <article class="work-item">
+            <div class="work-copy">
+              <p class="work-meta">June 2023 – July 2024 · India</p>
+              <h3 class="work-title">Haadimedics</h3>
+              <p class="work-role">Digital Marketing Manager</p>
+              <p class="work-desc">
+                Managed SEO and digital marketing campaigns for a healthcare and medical travel platform — including Google Ads PPC, social media campaigns, data-driven content planning, and regular performance monitoring.
+              </p>
+              <p class="work-result">
+                <strong>Outcome:</strong> Increased organic website traffic by 50%.
+              </p>
+              <div class="work-links">
+                <a href="https://haadimedics.com" target="_blank" rel="noopener noreferrer" class="work-live-link">haadimedics.com ↗</a>
+              </div>
+            </div>
+
+            <div class="work-media">
+              <div class="shot-tabs" role="tablist" aria-label="Haadimedics pages">
+                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
+                  data-src="assets/haadimedics-treatments.webp"
+                  data-alt="Live screenshot of Haadimedics treatments SEO content page"
+                  data-url="haadimedics.com/treatments"
+                  data-caption="Live capture — haadimedics.com/treatments content hub (Dec 2026)">Treatments (SEO)</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false"
+                  data-src="assets/haadimedics-home.webp"
+                  data-alt="Live screenshot of Haadimedics homepage"
+                  data-url="haadimedics.com"
+                  data-caption="Live capture — haadimedics.com homepage (Dec 2026)">Homepage</button>
+              </div>
+              <button type="button" class="shot-frame" data-caption="Live capture — haadimedics.com/treatments content hub (Dec 2026)" aria-label="Enlarge Haadimedics screenshot">
+                <div class="shot-bar">
+                  <span class="shot-bar-url">haadimedics.com/treatments</span>
+                  <span class="shot-bar-hint">Click to enlarge</span>
+                </div>
+                <div class="shot-img-wrap">
+                  <img src="assets/haadimedics-treatments.webp" alt="Live screenshot of Haadimedics treatments SEO content page">
+                </div>
+              </button>
+              <p class="shot-caption">Live capture — haadimedics.com/treatments content hub (Dec 2026)</p>
+            </div>
+          </article>
+
+          <!-- DCODE PLUS -->
+          <article class="work-item">
+            <div class="work-copy">
+              <p class="work-meta">May 2023 – June 2024 · India</p>
+              <h3 class="work-title">Dcode Plus</h3>
+              <p class="work-role">Social Media Manager &amp; Digital Marketer</p>
+              <p class="work-desc">
+                Created platform-tailored content across Instagram, Facebook, X/Twitter, and LinkedIn for the institute. Handled social analytics, online public relations, and seasonal campaigns.
+              </p>
+              <div class="work-links">
+                <a href="https://www.dcodeplus.com" target="_blank" rel="noopener noreferrer" class="work-live-link">dcodeplus.com ↗</a>
+              </div>
+            </div>
+
+            <div class="work-media">
+              <div class="shot-tabs" role="tablist" aria-label="Dcode Plus pages">
+                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
+                  data-src="assets/dcodeplus-classroom.webp"
+                  data-alt="Live screenshot of Dcode Plus about section with classroom photo"
+                  data-url="dcodeplus.com/#about"
+                  data-caption="Live capture — dcodeplus.com overview &amp; classroom photo">About &amp; classroom</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false"
+                  data-src="assets/dcodeplus-home.webp"
+                  data-alt="Live screenshot of Dcode Plus homepage"
+                  data-url="dcodeplus.com"
+                  data-caption="Live capture — dcodeplus.com homepage (Dec 2026)">Homepage</button>
+              </div>
+              <button type="button" class="shot-frame" data-caption="Live capture — dcodeplus.com overview &amp; classroom photo" aria-label="Enlarge Dcode Plus screenshot">
+                <div class="shot-bar">
+                  <span class="shot-bar-url">dcodeplus.com/#about</span>
+                  <span class="shot-bar-hint">Click to enlarge</span>
+                </div>
+                <div class="shot-img-wrap">
+                  <img src="assets/dcodeplus-classroom.webp" alt="Live screenshot of Dcode Plus about section with classroom photo">
+                </div>
+              </button>
+              <p class="shot-caption">Live capture — dcodeplus.com overview &amp; classroom photo</p>
+            </div>
+          </article>
+
+          <!-- INDEPENDENT FREELANCE -->
+          <article class="freelance-entry">
+            <div class="work-copy">
+              <p class="work-meta">Freelance · India</p>
+              <h3 class="work-title">Independent client work</h3>
+              <p class="work-role">Digital Marketing Freelancer</p>
+              <p class="work-desc">
+                Managed digital marketing independently for almost 10 companies in total, coordinating directly with company owners and sales teams on goals, budgets, and lead flow.
+              </p>
+            </div>
+
+            <div class="freelance-grid">
+              <div class="fl-stat">
+                <span class="fl-stat-val">Almost 10</span>
+                <span class="fl-stat-lbl">Companies managed in total</span>
+              </div>
+              <div class="fl-stat">
+                <span class="fl-stat-val">AED 1,000</span>
+                <span class="fl-stat-lbl">Current company ad budget</span>
+              </div>
+              <div class="fl-stat">
+                <span class="fl-stat-val">5,000 – 10,000</span>
+                <span class="fl-stat-lbl">Previous company ad budgets</span>
+              </div>
+              <div class="fl-stat">
+                <span class="fl-stat-val">Direct reporting</span>
+                <span class="fl-stat-lbl">Working with owners &amp; sales teams</span>
+              </div>
+              <ul class="fl-list">
+                <li>Google Ads setup, budgets &amp; optimisation</li>
+                <li>Meta Ads (Facebook &amp; Instagram) lead gen</li>
+                <li>SEO audits, content &amp; keyword work</li>
+                <li>Social media planning &amp; performance reports</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- META ADS RESULTS (REAL SCREENSHOTS) -->
+    <section class="section section-muted" id="ads">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Meta Ads results</h2>
+          <p class="section-desc">Real Meta Ads Manager mobile screenshots across UAE, Saudi Arabia, wider GCC, and India. Individual names have been blurred for privacy. Click any screenshot to enlarge.</p>
+        </div>
+
+        <div class="ads-summary">
+          <div class="fact">
+            <span class="fact-num">454</span>
+            <span class="fact-label">Messaging conversations across these 9 campaigns</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">AED 2.45–2.62</span>
+            <span class="fact-label">UAE cost per conversation (Takhlees)</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">&#8377;10.86–&#8377;17.34</span>
+            <span class="fact-label">India cost per conversation</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">UAE · KSA · GCC · India</span>
+            <span class="fact-label">Markets covered</span>
+          </div>
+        </div>
+
+        <div class="ads-filters" id="ads-filters" role="tablist" aria-label="Filter ad results by region">
+          <button type="button" class="shot-tab active" role="tab" aria-selected="true" data-region="all" id="ads-filter-all">All (9)</button>
+          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-region="uae" id="ads-filter-uae">UAE (2)</button>
+          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-region="gcc" id="ads-filter-gcc">GCC &amp; Saudi (2)</button>
+          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-region="india" id="ads-filter-india">India (5)</button>
+        </div>
+
+        <div class="ads-grid">
+          <article class="ad-card" data-region="uae">
+            <button type="button" class="ad-card-btn" data-caption="UAE — Takhlees Abu Dhabi Family Visa (Active): 61 conversations, AED 2.45/conv, AED 149.46 spent" aria-label="Enlarge UAE Family Visa ad result">
+              <img src="assets/ads/uae-family-visa.webp" alt="Meta Ads result: Takhlees Abu Dhabi Family Visa — 61 messaging conversations started, AED 2.45 per conversation, AED 149.46 spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">UAE · Abu Dhabi Family Visa</span>
+              <span class="ad-status">Active</span>
+            </div>
+            <p class="ad-card-detail">61 conversations · AED 2.45 each · AED 149.46 spent</p>
+          </article>
+
+          <article class="ad-card" data-region="uae">
+            <button type="button" class="ad-card-btn" data-caption="UAE — Takhlees UAE Marriage Registration: 59 conversations, AED 2.62/conv, AED 154.31 spent" aria-label="Enlarge UAE Marriage Registration ad result">
+              <img src="assets/ads/uae-marriage-reg.webp" alt="Meta Ads result: Takhlees UAE Marriage Reg — 59 messaging conversations started, AED 2.62 per conversation, AED 154.31 spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">UAE · Marriage Registration</span>
+            </div>
+            <p class="ad-card-detail">59 conversations · AED 2.62 each · AED 154.31 spent</p>
+          </article>
+
+          <article class="ad-card" data-region="gcc">
+            <button type="button" class="ad-card-btn" data-caption="All GCC campaign (name blurred): 65 conversations, ₹23.58/conv, ₹1.53K spent" aria-label="Enlarge All GCC ad result">
+              <img src="assets/ads/gcc-all-ad.webp" alt="Meta Ads result: All GCC campaign — 65 messaging conversations started, ₹23.58 per conversation, ₹1.53K spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">All GCC</span>
+            </div>
+            <p class="ad-card-detail">65 conversations · &#8377;23.58 each · &#8377;1.53K spent</p>
+          </article>
+
+          <article class="ad-card" data-region="gcc">
+            <button type="button" class="ad-card-btn" data-caption="Saudi Arabia engagement campaign: 27 conversations, ₹39.86/conv, ₹1.08K spent" aria-label="Enlarge Saudi Arabia ad result">
+              <img src="assets/ads/saudi-engagement.webp" alt="Meta Ads result: All Saudi engagement campaign — 27 messaging conversations started, ₹39.86 per conversation, ₹1.08K spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">Saudi Arabia</span>
+            </div>
+            <p class="ad-card-detail">27 conversations · &#8377;39.86 each · &#8377;1.08K spent</p>
+          </article>
+
+          <article class="ad-card" data-region="india">
+            <button type="button" class="ad-card-btn" data-caption="India — Psychology campaign (Oct 2026): 79 conversations, ₹17.34/conv, ₹1.37K spent" aria-label="Enlarge India Psychology October ad result">
+              <img src="assets/ads/india-psychology-1.webp" alt="Meta Ads result: psychology engagement campaign — 79 messaging conversations started, ₹17.34 per conversation, ₹1.37K spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">India · Psychology</span>
+            </div>
+            <p class="ad-card-detail">79 conversations · &#8377;17.34 each · &#8377;1.37K spent</p>
+          </article>
+
+          <article class="ad-card" data-region="india">
+            <button type="button" class="ad-card-btn" data-caption="India — Psychology campaign (Dec 2026, name blurred): 62 conversations, ₹10.86/conv, ₹673.10 spent" aria-label="Enlarge India Psychology December ad result">
+              <img src="assets/ads/india-psychology-2.webp" alt="Meta Ads result: psychology campaign (name blurred) — 62 messaging conversations started, ₹10.86 per conversation, ₹673.10 spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">India · Psychology</span>
+            </div>
+            <p class="ad-card-detail">62 conversations · &#8377;10.86 each · &#8377;673.10 spent</p>
+          </article>
+
+          <article class="ad-card" data-region="india">
+            <button type="button" class="ad-card-btn" data-caption="India — Calicut LLB campaign (813681): 37 conversations, ₹11.67/conv, ₹431.88 spent" aria-label="Enlarge Calicut LLB 813681 ad result">
+              <img src="assets/ads/india-llb-calicut-1.webp" alt="Meta Ads result: Calicut LLB engagement campaign (813681) — 37 messaging conversations started, ₹11.67 per conversation, ₹431.88 spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">India · Calicut LLB</span>
+            </div>
+            <p class="ad-card-detail">37 conversations · &#8377;11.67 each · &#8377;431.88 spent</p>
+          </article>
+
+          <article class="ad-card" data-region="india">
+            <button type="button" class="ad-card-btn" data-caption="India — LLB engagement campaign (name blurred): 35 conversations, ₹12.16/conv, ₹425.49 spent" aria-label="Enlarge India LLB engagement ad result">
+              <img src="assets/ads/india-llb-1.webp" alt="Meta Ads result: LLB engagement campaign (name blurred) — 35 messaging conversations started, ₹12.16 per conversation, ₹425.49 spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">India · LLB Campaign</span>
+            </div>
+            <p class="ad-card-detail">35 conversations · &#8377;12.16 each · &#8377;425.49 spent</p>
+          </article>
+
+          <article class="ad-card" data-region="india">
+            <button type="button" class="ad-card-btn" data-caption="India — Calicut LLB campaign (812901): 29 conversations, ₹14.33/conv, ₹415.58 spent" aria-label="Enlarge Calicut LLB 812901 ad result">
+              <img src="assets/ads/india-llb-calicut-2.webp" alt="Meta Ads result: Calicut LLB engagement campaign (812901) — 29 messaging conversations started, ₹14.33 per conversation, ₹415.58 spent">
+            </button>
+            <div class="ad-card-meta">
+              <span class="ad-region">India · Calicut LLB</span>
+            </div>
+            <p class="ad-card-detail">29 conversations · &#8377;14.33 each · &#8377;415.58 spent</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO & GA4 RESULTS (BENCHMARKED) -->
+    <section class="section" id="seo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">SEO results (Takhlees)</h2>
+          <p class="section-desc">Selected GA4 snapshots from Takhlees Transactions LLC where performance clearly beats 2025–2026 industry benchmarks. Click any report to enlarge.</p>
+        </div>
+
+        <div class="seo-summary">
+          <div class="fact">
+            <span class="fact-num">56.6%</span>
+            <span class="fact-label">Organic Search share of sessions (6,928 / 12,241)</span>
+            <span class="fact-note">2&times;+ typical 25–27% web &amp; B2B share</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">53.9%</span>
+            <span class="fact-label">Organic Search share of new users (5,139 / 9,538)</span>
+            <span class="fact-note">3&times;+ median 16% organic discovery</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">61.7%</span>
+            <span class="fact-label">Active users located in the UAE (5,785 / 9,381)</span>
+            <span class="fact-note">Strong local targeting for Abu Dhabi services</span>
+          </div>
+        </div>
+
+        <div class="seo-grid">
+          <article class="seo-card">
+            <button type="button" class="seo-card-btn" data-caption="GA4 — Sessions by channel (Takhlees): 6,928 Organic Search out of 12,241 total (56.6%)" aria-label="Enlarge GA4 organic sessions screenshot">
+              <img src="assets/seo/ga4-organic-sessions.webp" alt="GA4 report showing 12,241 total sessions with 6,928 from Organic Search (56.6 percent)">
+            </button>
+            <h3 class="seo-card-title">Organic Search drives 56.6% of sessions</h3>
+            <p class="seo-card-detail">6,928 Organic Search vs. 4,033 Direct, 479 Referral, and 368 Organic Social.</p>
+          </article>
+
+          <article class="seo-card">
+            <button type="button" class="seo-card-btn" data-caption="GA4 — New users by first channel (Takhlees): 5,139 Organic Search out of 9,538 total (53.9%)" aria-label="Enlarge GA4 organic new users screenshot">
+              <img src="assets/seo/ga4-organic-new-users.webp" alt="GA4 report showing 9,538 new users with 5,139 acquired via Organic Search (53.9 percent)">
+            </button>
+            <h3 class="seo-card-title">53.9% of new users arrive organically</h3>
+            <p class="seo-card-detail">5,139 first-time visitors discovered Takhlees through unpaid search, ahead of Direct (3,493).</p>
+          </article>
+
+          <article class="seo-card">
+            <button type="button" class="seo-card-btn" data-caption="GA4 — Active users by country (Takhlees): 5,785 in UAE out of 9,381 total (61.7%)" aria-label="Enlarge GA4 active users by country screenshot">
+              <img src="assets/seo/ga4-uae-users.webp" alt="GA4 report showing 9,381 active users with 5,785 from the United Arab Emirates (61.7 percent)">
+            </button>
+            <h3 class="seo-card-title">61.7% UAE audience concentration</h3>
+            <p class="seo-card-detail">5,785 UAE active users — aligned with local Abu Dhabi &amp; UAE government/PRO services.</p>
+          </article>
+        </div>
+
+        <div class="seo-footnote">
+          <span>Top titled content: <strong>UAE Engineering License 2026 guide</strong> (2,048 views), <strong>Our Branches</strong> (1,008), and <strong>Contact</strong> (805).</span>
+          <span>Benchmarks: Ahrefs (Nov 2026, 26.6% search share), Dreamdata (2026, 25% B2B organic), Semrush (2025, 16.0% median).</span>
+        </div>
+
+        <div class="rankings-block">
+          <div class="rankings-head">
+            <h3 class="rankings-title">Verified Google Page-1 rankings &amp; AI/local signals (Dec 2026)</h3>
+            <span class="rankings-meta">Non-branded queries where takhleesbusiness.com ranks on page 1 alongside UAE gov &amp; law portals</span>
+          </div>
+
+          <div class="rankings-table-wrap">
+            <table class="rankings-table">
+              <thead>
+                <tr>
+                  <th>Search query (non-branded)</th>
+                  <th>Position</th>
+                  <th>Ranking page</th>
+                  <th>Proof</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>cctv permit abu dhabi admcc guide</td>
+                  <td><span class="rank-pos">Page 1 (#6)</span></td>
+                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/cctv-permit-abu-dhabi-the-complete-2026-admcc-guide" target="_blank" rel="noopener noreferrer">2026 ADMCC Guide ↗</a></td>
+                  <td><a class="rank-link" href="https://www.google.com/search?q=cctv+permit+abu+dhabi+admcc+guide" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
+                </tr>
+                <tr>
+                  <td>equivalency certificate registration uae</td>
+                  <td><span class="rank-pos">Page 1 (#8)</span></td>
+                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/equivalency-certificate-registration-in-uae-getyour-foreign-degree-recognized-with-takhleesbusiness" target="_blank" rel="noopener noreferrer">Equivalency Guide ↗</a></td>
+                  <td><a class="rank-link" href="https://www.google.com/search?q=equivalency+certificate+registration+uae" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
+                </tr>
+                <tr>
+                  <td>affordable pro services abu dhabi</td>
+                  <td><span class="rank-pos">Page 1 (#8)</span></td>
+                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/affordable-and-efficient-pro-services-in-abu-dhabi-2026" target="_blank" rel="noopener noreferrer">Abu Dhabi PRO Guide ↗</a></td>
+                  <td><a class="rank-link" href="https://www.google.com/search?q=affordable+pro+services+abu+dhabi" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
+                </tr>
+                <tr>
+                  <td>civil marriage sharia marriage registration abu dhabi</td>
+                  <td><span class="rank-pos">Page 1 (#9)</span></td>
+                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/civil-marriage-and-sharia-marriage-registration-in-abu-dhabi-2026-step-by-step-guide" target="_blank" rel="noopener noreferrer">Marriage Registration Guide ↗</a></td>
+                  <td><a class="rank-link" href="https://www.google.com/search?q=civil+marriage+sharia+marriage+registration+abu+dhabi" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
+                </tr>
+                <tr>
+                  <td>uae family residence visa 2026 abu dhabi cost requirements</td>
+                  <td><span class="rank-pos">Page 1 (#9)</span></td>
+                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/uae-family-residence-visa-2026-complete-requirements-cost-and-step-by-step-guide" target="_blank" rel="noopener noreferrer">Family Visa Guide ↗</a></td>
+                  <td><a class="rank-link" href="https://www.google.com/search?q=uae+family+residence+visa+2026+abu+dhabi+cost+requirements" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="local-proof-row">
+            <span>Local Maps authority: <strong>Takhlees Typing Center Al Falah</strong> — 5.0/5 (1,464 reviews) · <strong>Takhlees Business Services</strong> — 4.9/5 (42 reviews).</span>
+            <span>Official directory: <a href="https://mohre.gov.ae/en/services/approved-services-centers-new1/takhlees-transactions-llc-opc-branch" target="_blank" rel="noopener noreferrer">MOHRE Approved Center #2691251 ↗</a></span>
+          </div>
+          <p class="rankings-meta" style="margin-top:0.65rem;">
+            Takhlees also surfaces in Abu Dhabi local search and AI assistant recommendations for typing &amp; PRO services. Exact positions and AI suggestions vary by location, device, and personalization.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section-muted" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Experience</h2>
+          <p class="section-desc">3+ years across digital marketing, SEO, social media, education, and public &amp; business relations.</p>
+        </div>
+
+        <div class="exp-list">
+          <div class="exp-row">
+            <div>
+              <div class="exp-date">June 2025 – Present</div>
+              <div class="exp-place">Abu Dhabi, UAE</div>
+            </div>
+            <div>
+              <div class="exp-role">Digital Marketer · Public &amp; Business Relations · Marketing Manager</div>
+              <div class="exp-org">Takhlees Transactions LLC</div>
+              <p class="exp-desc">Digital marketing, SEO (UAE keyword ranking &amp; AI search visibility), Google Ads, Meta Ads, PR, business relations, and UAE government/PRO portals including MOHRE and ICP/GDRFA, business setup, and licensing.</p>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <div>
+              <div class="exp-date">May 2024 – June 2025</div>
+              <div class="exp-place">India</div>
+            </div>
+            <div>
+              <div class="exp-role">Marketing Manager · Business Analyst · Educator</div>
+              <div class="exp-org">Malabar College of Science and Skills</div>
+              <p class="exp-desc">Integrated campaigns that helped raise student enrolment by over 30%. Market research, KPI analysis, social media, SEO, content marketing, and mentoring students in digital marketing and AI tools.</p>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <div>
+              <div class="exp-date">June 2023 – July 2024</div>
+              <div class="exp-place">India</div>
+            </div>
+            <div>
+              <div class="exp-role">Digital Marketing Manager</div>
+              <div class="exp-org">Haadimedics</div>
+              <p class="exp-desc">SEO and digital campaigns that increased organic website traffic by 50%. Also managed Google Ads PPC, social media campaigns, data-driven content planning, and performance monitoring.</p>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <div>
+              <div class="exp-date">May 2023 – June 2024</div>
+              <div class="exp-place">India</div>
+            </div>
+            <div>
+              <div class="exp-role">Social Media Manager &amp; Digital Marketer</div>
+              <div class="exp-org">Dcode Plus</div>
+              <p class="exp-desc">Platform-tailored content across Instagram, Facebook, X/Twitter, and LinkedIn, social analytics, online PR, and seasonal campaigns.</p>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <div>
+              <div class="exp-date">Freelance</div>
+              <div class="exp-place">India</div>
+            </div>
+            <div>
+              <div class="exp-role">Digital Marketing Freelancer</div>
+              <div class="exp-org">Independent Practice</div>
+              <p class="exp-desc">Managed marketing for almost 10 companies independently — SEO, Google Ads, Meta Ads, social media, and lead generation on lean budgets with direct owner coordination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Skills &amp; tools</h2>
+          <p class="section-desc">Practical capabilities built across client, agency, and in-house marketing roles.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>SEO &amp; Search</h3>
+            <ul>
+              <li>Technical SEO audits</li>
+              <li>Keyword research (EN &amp; AR)</li>
+              <li>On-page &amp; off-page SEO</li>
+              <li>Local SEO (UAE focus)</li>
+              <li>Schema &amp; Core Web Vitals</li>
+              <li>AI search visibility</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Paid Ads</h3>
+            <ul>
+              <li>Google Ads (Search / PPC)</li>
+              <li>Meta Ads Manager</li>
+              <li>Lead generation campaigns</li>
+              <li>Retargeting &amp; lookalikes</li>
+              <li>Tag Manager &amp; pixels</li>
+              <li>Budget optimisation</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Content, Social &amp; AI</h3>
+            <ul>
+              <li>Instagram, FB, LinkedIn, X</li>
+              <li>Content calendars &amp; copy</li>
+              <li>Online public relations</li>
+              <li>Email marketing &amp; automation</li>
+              <li>AI content workflows</li>
+              <li>Prompt engineering</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Relations &amp; Operations</h3>
+            <ul>
+              <li>Public &amp; business relations</li>
+              <li>Stakeholder communication</li>
+              <li>MOHRE &amp; ICP/GDRFA portals</li>
+              <li>Business setup &amp; licensing</li>
+              <li>Multi-client coordination</li>
+              <li>Arabic, English, Malayalam</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tools-strip">
+          <span class="tools-label">Tools I use</span>
+          <p class="tools-text">
+            Google Analytics 4, Google Search Console, SEMrush, Google Ads, Meta Ads Manager / Business Suite, Google Tag Manager, HubSpot, Mailchimp, Hootsuite, Canva.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & INTERESTS -->
+    <section class="section section-muted" id="background">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Background</h2>
+        </div>
+
+        <div class="bg-grid">
+          <div>
+            <div class="info-table">
+              <div class="info-row">
+                <span class="info-key">MBA</span>
+                <div class="info-val">Pondicherry University, India<span>Result awaiting</span></div>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Degree</span>
+                <div class="info-val">BA English Literature<span>University of Calicut</span></div>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Languages</span>
+                <div class="info-val">Arabic, English, Malayalam</div>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Location</span>
+                <div class="info-val">Abu Dhabi, UAE<span>Employment Visa · One-month notice period</span></div>
               </div>
             </div>
           </div>
-        </div>
-        <div>
-          <div class="contact-label" style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.8rem;">Connect Online</div>
-          <div class="social-row">
-            <a href="https://takhleesbusiness.com" target="_blank" class="social-btn" title="Takhlees Transactions">🌐</a>
+
+          <div class="interests-copy">
+            <h3>Research &amp; reading interests</h3>
+            <p>
+              Alongside marketing work, I read and write about how digital technology affects culture, attention, and ethics — particularly in the Gulf context.
+            </p>
+            <ul class="interests-list">
+              <li>Digital ethics in AI and algorithmic decision-making</li>
+              <li>Technology adoption in Gulf cultural and religious contexts</li>
+              <li>Attention, distraction, and philosophy of focus</li>
+              <li>Social media and identity among UAE youth</li>
+            </ul>
           </div>
         </div>
       </div>
-      <div class="contact-form-wrap">
-        <div class="form-title">Send a Message</div>
-        <div class="form-sub">Send me a message about an opportunity or role.</div>
-        <form onsubmit="handleContact(event)">
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Full Name *</label><input id="cf-name" class="form-input" type="text" placeholder="Your name" required></div>
-            <div class="form-group"><label class="form-label">Email *</label><input id="cf-email" class="form-input" type="email" placeholder="your@email.com" required></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Phone</label><input id="cf-phone" class="form-input" type="tel" placeholder="+971 XX XXX XXXX"></div>
-            <div class="form-group"><label class="form-label">Subject</label>
-              <select id="cf-subject" class="form-select">
-                <option>Job Opportunity</option>
-                <option>Digital Marketing Role</option>
-                <option>SEO Role</option>
-                <option>Social Media Role</option>
-                <option>Performance Marketing Role</option>
-                <option>PR / Business Relations Role</option>
-                <option>Other</option>
-              </select>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <h2 class="section-title">Get in touch</h2>
+            <p class="section-desc" style="margin-top:0.85rem;">
+              Open to roles in digital marketing, SEO, social media, performance marketing, and public or business relations in Abu Dhabi or across the UAE.
+            </p>
+            <div class="contact-details">
+              <div class="contact-row">
+                <span>Email</span>
+                <a href="mailto:ibnhafeezsabith@gmail.com">ibnhafeezsabith@gmail.com</a>
+              </div>
+              <div class="contact-row">
+                <span>Phone / WhatsApp</span>
+                <a href="tel:+971507033492">+971 50 703 3492</a>
+              </div>
+              <div class="contact-row">
+                <span>Current company</span>
+                <a href="https://takhleesbusiness.com" target="_blank" rel="noopener noreferrer">takhleesbusiness.com ↗</a>
+              </div>
+              <div class="contact-row">
+                <span>Visa &amp; notice</span>
+                <strong>Employment Visa · 1 month</strong>
+              </div>
             </div>
           </div>
-          <div class="form-group"><label class="form-label">Message *</label><textarea id="cf-message" class="form-textarea" placeholder="Tell me about the opportunity…" required></textarea></div>
-          <button type="submit" class="btn-whatsapp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Send via WhatsApp
-          </button>
-        </form>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cf-name">Name *</label>
+                <input id="cf-name" type="text" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email *</label>
+                <input id="cf-email" type="email" placeholder="you@company.com" required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cf-phone">Phone</label>
+                <input id="cf-phone" type="tel" placeholder="+971 XX XXX XXXX">
+              </div>
+              <div class="field">
+                <label for="cf-subject">Subject</label>
+                <select id="cf-subject">
+                  <option>Job Opportunity</option>
+                  <option>Digital Marketing Role</option>
+                  <option>SEO Role</option>
+                  <option>Social Media Role</option>
+                  <option>Performance Marketing Role</option>
+                  <option>PR / Business Relations Role</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message *</label>
+              <textarea id="cf-message" placeholder="Share a quick note about the role or team." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="contact-submit">Send via WhatsApp</button>
+            <p class="form-note">Opens WhatsApp (+971 50 703 3492) with your message pre-filled.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Muhammed Sabith · Abu Dhabi, UAE</span>
+      <div class="footer-links">
+        <a href="#top">Top</a>
+        <a href="#work">Work</a>
+        <a href="#ads">Ad results</a>
+        <a href="#seo">SEO results</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <span class="lightbox-caption" id="lightbox-caption">Screenshot</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
       </div>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-copy">© 2026 <span>Muhammed Sabith</span> · Digital Marketer · Abu Dhabi, UAE</div>
-  <div class="footer-nav">
-    <a href="#home">Home</a>
-    <a href="#freelance">Freelance</a>
-    <a href="#paid-ads">Paid Ads</a>
-    <a href="#seo">SEO</a>
-    <a href="#research">Research</a>
-    <a href="#contact">Contact</a>
-  </div>
-</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<a href="#home" class="scroll-top" id="scroll-top">↑</a>
-<div class="toast" id="toast"></div>
-
-<script>
-// LOADER
-window.addEventListener('load', () => {
-  setTimeout(() => { document.getElementById('loader').classList.add('hidden'); initAnims(); }, 1900);
-});
-
-// NAV SCROLL
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
-  document.getElementById('scroll-top').classList.toggle('visible', scrollY > 400);
-});
-
-// MOBILE MENU
-function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('active'); }
-
-// COUNTERS
-function animateCount(el, target) {
-  let c = 0; const step = Math.ceil(target / 60);
-  const iv = setInterval(() => {
-    c += step; if (c >= target) { c = target; clearInterval(iv); }
-    el.textContent = c + (el.dataset.suffix !== undefined ? el.dataset.suffix : '+');
-  }, 25);
-}
-
-// SCROLL ANIMATIONS
-function initAnims() {
-  const ob = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        if (e.target.classList.contains('skill-fill')) e.target.style.width = e.target.dataset.width + '%';
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fl-item,.tl-item,.skill-cat-card,.skill-fill').forEach(el => ob.observe(el));
-
-  // Counter animation
-  const counterOb = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        document.querySelectorAll('[data-count]').forEach(el => animateCount(el, parseInt(el.dataset.count)));
-        counterOb.disconnect();
-      }
-    });
-  }, { threshold: 0.5 });
-  const hs = document.querySelector('.hero-stats');
-  if (hs) counterOb.observe(hs);
-
-  // Freelance highlight counters
-  const flOb = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('[data-count]').forEach(el => animateCount(el, parseInt(el.dataset.count)));
-        flOb.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  const fh = document.querySelector('.freelance-highlight');
-  if (fh) flOb.observe(fh);
-}
-
-// CONTACT
-function handleContact(e) {
-  e.preventDefault();
-  const name = document.getElementById('cf-name').value.trim();
-  const email = document.getElementById('cf-email').value.trim();
-  const subject = document.getElementById('cf-subject').value;
-  const message = document.getElementById('cf-message').value.trim();
-  const text = `Hi Sabith! 👋\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`;
-  window.open('https://wa.me/971507033492?text=' + encodeURIComponent(text), '_blank');
-  showToast('✓ Opening WhatsApp…');
-}
-
-// TOAST
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
-}
-
-// MODALS
-function openModal(id) { document.getElementById(id).classList.add('active'); }
-function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); }));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active')); });
-
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
