@@ -5,26 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammed Sabith — Digital Marketer, SEO &amp; Business Relations</title>
   <meta name="description" content="Muhammed Sabith is a digital marketer based in Abu Dhabi, UAE with 3+ years in SEO, Google Ads, Meta Ads, social media, and public &amp; business relations.">
+  <script>
+    (function(){
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('portfolio-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="#top" class="logo">Muhammed Sabith</a>
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span>Muhammed Sabith</a>
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#ads">Ad results</a>
-        <a href="#seo">SEO results</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="work.html">Work</a>
+        <a href="ads.html">Ad results</a>
+        <a href="seo.html">SEO results</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="header-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle light and dark theme" title="Switch to dark mode">
+          <span class="theme-thumb" aria-hidden="true">
+            <svg class="theme-ico theme-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="theme-ico theme-ico-moon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+          </span>
+        </button>
         <a href="https://wa.me/971507033492" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta" id="nav-whatsapp">WhatsApp</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span>
@@ -36,17 +60,16 @@
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <div class="mobile-menu-top">
-      <a href="#top" class="logo">Muhammed Sabith</a>
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span>Muhammed Sabith</a>
       <button type="button" class="mobile-close" id="mobile-close" aria-label="Close menu">&times;</button>
     </div>
     <nav class="mobile-links" aria-label="Mobile">
-      <a href="#work">Work</a>
-      <a href="#ads">Ad results</a>
-      <a href="#seo">SEO results</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#background">Background</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" class="active">Home</a>
+      <a href="work.html">Work &amp; Case Studies</a>
+      <a href="ads.html">Meta Ads Results</a>
+      <a href="seo.html">SEO &amp; Search Visibility</a>
+      <a href="experience.html">Experience &amp; Skills</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="mobile-meta">
       <span>Abu Dhabi, UAE · Employment Visa</span>
@@ -57,23 +80,23 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" id="top">
+    <section class="hero">
       <div class="container">
         <div class="hero-grid">
           <div>
-            <p class="hero-location">Abu Dhabi, UAE · Open to opportunities</p>
-            <h1>Muhammed Sabith</h1>
-            <p class="hero-lead">Digital marketer specializing in SEO, Google &amp; Meta Ads, social media, and public &amp; business relations.</p>
-            <p class="hero-bio">
-              Over the past 3+ years I have worked in corporate services, healthcare, education, and freelance marketing across the UAE and India. Currently at Takhlees Transactions LLC in Abu Dhabi, handling digital marketing, PR, business relations, and UAE government/PRO portal work.
+            <p class="eyebrow hero-anim" style="--d:0ms"><span class="eyebrow-dot" aria-hidden="true"></span>Abu Dhabi, UAE · Open to opportunities</p>
+            <h1 class="hero-anim" style="--d:60ms">Muhammed Sabith</h1>
+            <p class="hero-lead hero-anim" style="--d:120ms">Digital marketer specializing in SEO, Google &amp; Meta Ads, social media, and public &amp; business relations.</p>
+            <p class="hero-bio hero-anim" style="--d:180ms">
+              Over the past 3+ years I have worked across corporate services, healthcare, education, and independent freelance marketing in the UAE and India — pairing measurable search and paid-media execution with client and government relations.
             </p>
-            <div class="hero-actions">
-              <a href="#work" class="btn btn-primary" id="hero-work">See my work</a>
-              <a href="mailto:ibnhafeezsabith@gmail.com" class="link-subtle" id="hero-email">ibnhafeezsabith@gmail.com</a>
+            <div class="hero-actions hero-anim" style="--d:240ms">
+              <a href="work.html" class="btn btn-primary" id="hero-work">Explore my work &rarr;</a>
+              <a href="contact.html" class="link-subtle" id="hero-contact">Get in touch</a>
             </div>
           </div>
 
-          <div class="hero-portrait-wrap">
+          <div class="hero-portrait-wrap hero-anim" style="--d:160ms">
             <div class="hero-portrait">
               <img src="assets/portrait-sabith.webp?v=3" width="900" height="1019" alt="Muhammed Sabith">
             </div>
@@ -84,18 +107,18 @@
           </div>
         </div>
 
-        <div class="facts-row">
+        <div class="facts-row hero-anim" style="--d:320ms">
           <div class="fact">
             <span class="fact-num">3+ years</span>
-            <span class="fact-label">Digital marketing in UAE &amp; India</span>
+            <span class="fact-label">Digital marketing across UAE &amp; India</span>
           </div>
           <div class="fact">
-            <span class="fact-num">+50%</span>
-            <span class="fact-label">Organic traffic growth at Haadimedics</span>
+            <span class="fact-num" data-count="454">454</span>
+            <span class="fact-label">Messaging conversations across 9 verified Meta Ads</span>
           </div>
           <div class="fact">
-            <span class="fact-num">30%+</span>
-            <span class="fact-label">Enrolment growth at Malabar College</span>
+            <span class="fact-num" data-count="56.6" data-decimals="1" data-suffix="%">56.6%</span>
+            <span class="fact-label">Organic Search session share at Takhlees</span>
           </div>
           <div class="fact">
             <span class="fact-num">~10</span>
@@ -105,734 +128,121 @@
       </div>
     </section>
 
-    <!-- SELECTED WORK — REAL LIVE WEBSITE SCREENSHOTS -->
-    <section class="section" id="work">
+    <!-- EXPLORE PAGES (AIRY VISUAL INDEX) -->
+    <section class="section section-muted">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Selected work</h2>
-          <p class="section-desc">Screenshots captured directly from the live websites of companies I have worked with, alongside the scope and outcomes from my CV.</p>
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Explore the portfolio</h2>
+          <p class="section-desc">Each section lives on its own page with full screenshots, verified campaign data, and clean breakdowns.</p>
         </div>
 
-        <div class="work-list">
-          <!-- TAKHLEES TRANSACTIONS LLC -->
-          <article class="work-item">
-            <div class="work-copy">
-              <p class="work-meta">June 2025 – Present · Abu Dhabi, UAE</p>
-              <h3 class="work-title">Takhlees Transactions LLC</h3>
-              <p class="work-role">Digital Marketer · Public &amp; Business Relations · Marketing Manager</p>
-              <p class="work-desc">
-                Handling digital marketing, public relations, and business relations for a UAE government transactions and business setup firm. Work also covers UAE government/PRO portals including MOHRE and ICP/GDRFA, licensing, and running Google Ads and Meta Ads on an AED 1,000 budget.
-              </p>
-              <p class="work-result">
-                <strong>Outcome:</strong> Built strong UAE organic traffic through SEO — the company now ranks for related keywords and appears in AI search results.
-              </p>
-              <div class="work-links">
-                <a href="https://taklhees-frontend.vercel.app/ae" target="_blank" rel="noopener noreferrer" class="work-live-link">taklhees-frontend.vercel.app/ae ↗</a>
-                <a href="https://takhleesbusiness.com" target="_blank" rel="noopener noreferrer" class="link-subtle">takhleesbusiness.com ↗</a>
-              </div>
+        <div class="explore-grid">
+          <a href="work.html" class="explore-card explore-card-wide" data-reveal style="--d:0ms">
+            <div class="explore-thumb">
+              <img src="assets/takhlees-home.webp" alt="Preview of Takhlees Business homepage">
             </div>
+            <div class="explore-body">
+              <span class="explore-kicker">01 · Case Studies</span>
+              <h3 class="explore-title">Work &amp; live client websites</h3>
+              <p class="explore-desc">Detailed role breakdowns and interactive website captures for Takhlees Transactions LLC, Malabar College, Haadimedics, Dcode Plus, and freelance work.</p>
+              <span class="explore-arrow">View 5 case studies &rarr;</span>
+            </div>
+          </a>
 
-            <div class="work-media">
-              <div class="shot-tabs" role="tablist" aria-label="Takhlees pages">
-                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
-                  data-src="assets/takhlees-home.webp"
-                  data-alt="Screenshot of Takhlees Business homepage on taklhees-frontend.vercel.app/ae"
-                  data-url="taklhees-frontend.vercel.app/ae"
-                  data-caption="Capture — taklhees-frontend.vercel.app/ae homepage">Homepage</button>
-                <button type="button" class="shot-tab" role="tab" aria-selected="false"
-                  data-src="assets/takhlees-impact.webp"
-                  data-alt="Screenshot of Takhlees Business Impact in Numbers section"
-                  data-url="taklhees-frontend.vercel.app/ae#impact"
-                  data-caption="Capture — Our Impact in Numbers (20+ branches, 500+ collaborations, 100K+ customers)">Impact</button>
-                <button type="button" class="shot-tab" role="tab" aria-selected="false"
-                  data-src="assets/takhlees-services.webp"
-                  data-alt="Screenshot of Takhlees Business services page"
-                  data-url="taklhees-frontend.vercel.app/ae/services"
-                  data-caption="Capture — Corporate services, licensing &amp; PRO solutions page">Services</button>
-                <button type="button" class="shot-tab" role="tab" aria-selected="false"
-                  data-src="assets/takhlees-blog.webp"
-                  data-alt="Screenshot of Takhlees Business insights and blog page"
-                  data-url="taklhees-frontend.vercel.app/ae/blog"
-                  data-caption="Capture — UAE Business Insights &amp; Updates blog">Blog</button>
-                <button type="button" class="shot-tab" role="tab" aria-selected="false"
-                  data-src="assets/takhlees-branches.webp"
-                  data-alt="Screenshot of Takhlees Business branches page"
-                  data-url="taklhees-frontend.vercel.app/ae/branches"
-                  data-caption="Capture — UAE branch network page">Branches</button>
-              </div>
-              <button type="button" class="shot-frame" data-caption="Capture — taklhees-frontend.vercel.app/ae homepage" aria-label="Enlarge Takhlees screenshot">
-                <div class="shot-bar">
-                  <span class="shot-bar-url">taklhees-frontend.vercel.app/ae</span>
-                  <span class="shot-bar-hint">Click to enlarge</span>
-                </div>
-                <div class="shot-img-wrap">
-                  <img src="assets/takhlees-home.webp" alt="Screenshot of Takhlees Business homepage on taklhees-frontend.vercel.app/ae">
-                </div>
-              </button>
-              <p class="shot-caption">Capture — taklhees-frontend.vercel.app/ae homepage</p>
+          <a href="ads.html" class="explore-card" data-reveal style="--d:80ms">
+            <div class="explore-thumb explore-thumb-dark explore-thumb-contain">
+              <img src="assets/ads/uae-family-visa.webp" alt="Meta Ads Manager screenshot for UAE Family Visa campaign">
             </div>
-          </article>
+            <div class="explore-body">
+              <span class="explore-kicker">02 · Paid Media</span>
+              <h3 class="explore-title">Meta Ads results</h3>
+              <p class="explore-desc">9 verified campaigns across UAE, Saudi Arabia, GCC, and India — with market-level CPA tables and chart comparison.</p>
+              <span class="explore-arrow">Inspect 9 campaigns &rarr;</span>
+            </div>
+          </a>
 
-          <!-- MALABAR COLLEGE -->
-          <article class="work-item">
-            <div class="work-copy">
-              <p class="work-meta">May 2024 – June 2025 · India</p>
-              <h3 class="work-title">Malabar College of Science and Skills</h3>
-              <p class="work-role">Marketing Manager · Business Analyst · Educator</p>
-              <p class="work-desc">
-                Planned and executed integrated admission campaigns combining market research, KPI analysis, social media, SEO, and content marketing. Also taught and mentored students in digital marketing and practical AI applications.
-              </p>
-              <p class="work-result">
-                <strong>Outcome:</strong> Integrated campaigns helped increase student enrolment by more than 30%.
-              </p>
-              <div class="work-links">
-                <a href="https://malabarcollege.com" target="_blank" rel="noopener noreferrer" class="work-live-link">malabarcollege.com ↗</a>
-              </div>
+          <a href="seo.html" class="explore-card" data-reveal style="--d:0ms">
+            <div class="explore-thumb explore-thumb-light explore-thumb-contain">
+              <img src="assets/seo/ga4-organic-sessions.webp" alt="GA4 organic search sessions chart for Takhlees">
             </div>
+            <div class="explore-body">
+              <span class="explore-kicker">03 · Organic Growth</span>
+              <h3 class="explore-title">SEO &amp; search visibility</h3>
+              <p class="explore-desc">Benchmarked GA4 breakdowns, top pages, verified Google Page-1 rankings, Maps reviews, and MOHRE directory proof.</p>
+              <span class="explore-arrow">See SEO data &rarr;</span>
+            </div>
+          </a>
 
-            <div class="work-media">
-              <div class="shot-tabs" role="tablist" aria-label="Malabar College pages">
-                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
-                  data-src="assets/malabar-home.webp"
-                  data-alt="Live screenshot of Malabar College of Science and Skills homepage"
-                  data-url="malabarcollege.com"
-                  data-caption="Live capture — malabarcollege.com homepage (Dec 2026)">Homepage</button>
-                <button type="button" class="shot-tab" role="tab" aria-selected="false"
-                  data-src="assets/malabar-about.webp"
-                  data-alt="Live screenshot of Malabar College overview section"
-                  data-url="malabarcollege.com/#about"
-                  data-caption="Live capture — Institution overview section">About section</button>
-              </div>
-              <button type="button" class="shot-frame" data-caption="Live capture — malabarcollege.com homepage (Dec 2026)" aria-label="Enlarge Malabar College screenshot">
-                <div class="shot-bar">
-                  <span class="shot-bar-url">malabarcollege.com</span>
-                  <span class="shot-bar-hint">Click to enlarge</span>
-                </div>
-                <div class="shot-img-wrap">
-                  <img src="assets/malabar-home.webp" alt="Live screenshot of Malabar College of Science and Skills homepage">
-                </div>
-              </button>
-              <p class="shot-caption">Live capture — malabarcollege.com homepage (Dec 2026)</p>
+          <a href="experience.html" class="explore-card" data-reveal style="--d:80ms">
+            <div class="explore-thumb">
+              <img src="assets/dcodeplus-classroom.webp" alt="Dcode Plus classroom and overview screenshot">
             </div>
-          </article>
+            <div class="explore-body">
+              <span class="explore-kicker">04 · Career &amp; Capabilities</span>
+              <h3 class="explore-title">Experience, skills &amp; education</h3>
+              <p class="explore-desc">Full career timeline, capability matrix, tool stack across analytics, ads, and UAE PRO portals, plus MBA &amp; research interests.</p>
+              <span class="explore-arrow">Read timeline &rarr;</span>
+            </div>
+          </a>
 
-          <!-- HAADIMEDICS -->
-          <article class="work-item">
-            <div class="work-copy">
-              <p class="work-meta">June 2023 – July 2024 · India</p>
-              <h3 class="work-title">Haadimedics</h3>
-              <p class="work-role">Digital Marketing Manager</p>
-              <p class="work-desc">
-                Managed SEO and digital marketing campaigns for a healthcare and medical travel platform — including Google Ads PPC, social media campaigns, data-driven content planning, and regular performance monitoring.
-              </p>
-              <p class="work-result">
-                <strong>Outcome:</strong> Increased organic website traffic by 50%.
-              </p>
-              <div class="work-links">
-                <a href="https://haadimedics.com" target="_blank" rel="noopener noreferrer" class="work-live-link">haadimedics.com ↗</a>
-              </div>
+          <a href="contact.html" class="explore-card" data-reveal style="--d:160ms">
+            <div class="explore-thumb">
+              <img src="assets/malabar-home.webp" alt="Malabar College homepage capture">
             </div>
-
-            <div class="work-media">
-              <div class="shot-tabs" role="tablist" aria-label="Haadimedics pages">
-                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
-                  data-src="assets/haadimedics-treatments.webp"
-                  data-alt="Live screenshot of Haadimedics treatments SEO content page"
-                  data-url="haadimedics.com/treatments"
-                  data-caption="Live capture — haadimedics.com/treatments content hub (Dec 2026)">Treatments (SEO)</button>
-                <button type="button" class="shot-tab" role="tab" aria-selected="false"
-                  data-src="assets/haadimedics-home.webp"
-                  data-alt="Live screenshot of Haadimedics homepage"
-                  data-url="haadimedics.com"
-                  data-caption="Live capture — haadimedics.com homepage (Dec 2026)">Homepage</button>
-              </div>
-              <button type="button" class="shot-frame" data-caption="Live capture — haadimedics.com/treatments content hub (Dec 2026)" aria-label="Enlarge Haadimedics screenshot">
-                <div class="shot-bar">
-                  <span class="shot-bar-url">haadimedics.com/treatments</span>
-                  <span class="shot-bar-hint">Click to enlarge</span>
-                </div>
-                <div class="shot-img-wrap">
-                  <img src="assets/haadimedics-treatments.webp" alt="Live screenshot of Haadimedics treatments SEO content page">
-                </div>
-              </button>
-              <p class="shot-caption">Live capture — haadimedics.com/treatments content hub (Dec 2026)</p>
+            <div class="explore-body">
+              <span class="explore-kicker">05 · Availability</span>
+              <h3 class="explore-title">Get in touch</h3>
+              <p class="explore-desc">Based in Abu Dhabi on an Employment Visa with a 1-month notice period. Direct email, phone copy tools, and WhatsApp form.</p>
+              <span class="explore-arrow">Contact directly &rarr;</span>
             </div>
-          </article>
-
-          <!-- DCODE PLUS -->
-          <article class="work-item">
-            <div class="work-copy">
-              <p class="work-meta">May 2023 – June 2024 · India</p>
-              <h3 class="work-title">Dcode Plus</h3>
-              <p class="work-role">Social Media Manager &amp; Digital Marketer</p>
-              <p class="work-desc">
-                Created platform-tailored content across Instagram, Facebook, X/Twitter, and LinkedIn for the institute. Handled social analytics, online public relations, and seasonal campaigns.
-              </p>
-              <div class="work-links">
-                <a href="https://www.dcodeplus.com" target="_blank" rel="noopener noreferrer" class="work-live-link">dcodeplus.com ↗</a>
-              </div>
-            </div>
-
-            <div class="work-media">
-              <div class="shot-tabs" role="tablist" aria-label="Dcode Plus pages">
-                <button type="button" class="shot-tab active" role="tab" aria-selected="true"
-                  data-src="assets/dcodeplus-classroom.webp"
-                  data-alt="Live screenshot of Dcode Plus about section with classroom photo"
-                  data-url="dcodeplus.com/#about"
-                  data-caption="Live capture — dcodeplus.com overview &amp; classroom photo">About &amp; classroom</button>
-                <button type="button" class="shot-tab" role="tab" aria-selected="false"
-                  data-src="assets/dcodeplus-home.webp"
-                  data-alt="Live screenshot of Dcode Plus homepage"
-                  data-url="dcodeplus.com"
-                  data-caption="Live capture — dcodeplus.com homepage (Dec 2026)">Homepage</button>
-              </div>
-              <button type="button" class="shot-frame" data-caption="Live capture — dcodeplus.com overview &amp; classroom photo" aria-label="Enlarge Dcode Plus screenshot">
-                <div class="shot-bar">
-                  <span class="shot-bar-url">dcodeplus.com/#about</span>
-                  <span class="shot-bar-hint">Click to enlarge</span>
-                </div>
-                <div class="shot-img-wrap">
-                  <img src="assets/dcodeplus-classroom.webp" alt="Live screenshot of Dcode Plus about section with classroom photo">
-                </div>
-              </button>
-              <p class="shot-caption">Live capture — dcodeplus.com overview &amp; classroom photo</p>
-            </div>
-          </article>
-
-          <!-- INDEPENDENT FREELANCE -->
-          <article class="freelance-entry">
-            <div class="work-copy">
-              <p class="work-meta">Freelance · India</p>
-              <h3 class="work-title">Independent client work</h3>
-              <p class="work-role">Digital Marketing Freelancer</p>
-              <p class="work-desc">
-                Managed digital marketing independently for almost 10 companies in total, coordinating directly with company owners and sales teams on goals, budgets, and lead flow.
-              </p>
-            </div>
-
-            <div class="freelance-grid">
-              <div class="fl-stat">
-                <span class="fl-stat-val">Almost 10</span>
-                <span class="fl-stat-lbl">Companies managed in total</span>
-              </div>
-              <div class="fl-stat">
-                <span class="fl-stat-val">AED 1,000</span>
-                <span class="fl-stat-lbl">Current company ad budget</span>
-              </div>
-              <div class="fl-stat">
-                <span class="fl-stat-val">5,000 – 10,000</span>
-                <span class="fl-stat-lbl">Previous company ad budgets</span>
-              </div>
-              <div class="fl-stat">
-                <span class="fl-stat-val">Direct reporting</span>
-                <span class="fl-stat-lbl">Working with owners &amp; sales teams</span>
-              </div>
-              <ul class="fl-list">
-                <li>Google Ads setup, budgets &amp; optimisation</li>
-                <li>Meta Ads (Facebook &amp; Instagram) lead gen</li>
-                <li>SEO audits, content &amp; keyword work</li>
-                <li>Social media planning &amp; performance reports</li>
-              </ul>
-            </div>
-          </article>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- META ADS RESULTS (REAL SCREENSHOTS) -->
-    <section class="section section-muted" id="ads">
+    <!-- SELECTED PROOF HIGHLIGHTS -->
+    <section class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Meta Ads results</h2>
-          <p class="section-desc">Real Meta Ads Manager mobile screenshots across UAE, Saudi Arabia, wider GCC, and India. Individual names have been blurred for privacy. Click any screenshot to enlarge.</p>
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Selected outcomes</h2>
+          <p class="section-desc">Headline results backed by screenshots, live rankings, and CV records across corporate services, healthcare, and education.</p>
         </div>
 
-        <div class="ads-summary">
-          <div class="fact">
-            <span class="fact-num">454</span>
-            <span class="fact-label">Messaging conversations across these 9 campaigns</span>
-          </div>
-          <div class="fact">
-            <span class="fact-num">AED 2.45–2.62</span>
-            <span class="fact-label">UAE cost per conversation (Takhlees)</span>
-          </div>
-          <div class="fact">
-            <span class="fact-num">&#8377;10.86–&#8377;17.34</span>
-            <span class="fact-label">India cost per conversation</span>
-          </div>
-          <div class="fact">
-            <span class="fact-num">UAE · KSA · GCC · India</span>
-            <span class="fact-label">Markets covered</span>
-          </div>
-        </div>
-
-        <div class="ads-filters" id="ads-filters" role="tablist" aria-label="Filter ad results by region">
-          <button type="button" class="shot-tab active" role="tab" aria-selected="true" data-region="all" id="ads-filter-all">All (9)</button>
-          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-region="uae" id="ads-filter-uae">UAE (2)</button>
-          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-region="gcc" id="ads-filter-gcc">GCC &amp; Saudi (2)</button>
-          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-region="india" id="ads-filter-india">India (5)</button>
-        </div>
-
-        <div class="ads-grid">
-          <article class="ad-card" data-region="uae">
-            <button type="button" class="ad-card-btn" data-caption="UAE — Takhlees Abu Dhabi Family Visa (Active): 61 conversations, AED 2.45/conv, AED 149.46 spent" aria-label="Enlarge UAE Family Visa ad result">
-              <img src="assets/ads/uae-family-visa.webp" alt="Meta Ads result: Takhlees Abu Dhabi Family Visa — 61 messaging conversations started, AED 2.45 per conversation, AED 149.46 spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">UAE · Abu Dhabi Family Visa</span>
-              <span class="ad-status">Active</span>
-            </div>
-            <p class="ad-card-detail">61 conversations · AED 2.45 each · AED 149.46 spent</p>
-          </article>
-
-          <article class="ad-card" data-region="uae">
-            <button type="button" class="ad-card-btn" data-caption="UAE — Takhlees UAE Marriage Registration: 59 conversations, AED 2.62/conv, AED 154.31 spent" aria-label="Enlarge UAE Marriage Registration ad result">
-              <img src="assets/ads/uae-marriage-reg.webp" alt="Meta Ads result: Takhlees UAE Marriage Reg — 59 messaging conversations started, AED 2.62 per conversation, AED 154.31 spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">UAE · Marriage Registration</span>
-            </div>
-            <p class="ad-card-detail">59 conversations · AED 2.62 each · AED 154.31 spent</p>
-          </article>
-
-          <article class="ad-card" data-region="gcc">
-            <button type="button" class="ad-card-btn" data-caption="All GCC campaign (name blurred): 65 conversations, ₹23.58/conv, ₹1.53K spent" aria-label="Enlarge All GCC ad result">
-              <img src="assets/ads/gcc-all-ad.webp" alt="Meta Ads result: All GCC campaign — 65 messaging conversations started, ₹23.58 per conversation, ₹1.53K spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">All GCC</span>
-            </div>
-            <p class="ad-card-detail">65 conversations · &#8377;23.58 each · &#8377;1.53K spent</p>
-          </article>
-
-          <article class="ad-card" data-region="gcc">
-            <button type="button" class="ad-card-btn" data-caption="Saudi Arabia engagement campaign: 27 conversations, ₹39.86/conv, ₹1.08K spent" aria-label="Enlarge Saudi Arabia ad result">
-              <img src="assets/ads/saudi-engagement.webp" alt="Meta Ads result: All Saudi engagement campaign — 27 messaging conversations started, ₹39.86 per conversation, ₹1.08K spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">Saudi Arabia</span>
-            </div>
-            <p class="ad-card-detail">27 conversations · &#8377;39.86 each · &#8377;1.08K spent</p>
-          </article>
-
-          <article class="ad-card" data-region="india">
-            <button type="button" class="ad-card-btn" data-caption="India — Psychology campaign (Oct 2026): 79 conversations, ₹17.34/conv, ₹1.37K spent" aria-label="Enlarge India Psychology October ad result">
-              <img src="assets/ads/india-psychology-1.webp" alt="Meta Ads result: psychology engagement campaign — 79 messaging conversations started, ₹17.34 per conversation, ₹1.37K spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">India · Psychology</span>
-            </div>
-            <p class="ad-card-detail">79 conversations · &#8377;17.34 each · &#8377;1.37K spent</p>
-          </article>
-
-          <article class="ad-card" data-region="india">
-            <button type="button" class="ad-card-btn" data-caption="India — Psychology campaign (Dec 2026, name blurred): 62 conversations, ₹10.86/conv, ₹673.10 spent" aria-label="Enlarge India Psychology December ad result">
-              <img src="assets/ads/india-psychology-2.webp" alt="Meta Ads result: psychology campaign (name blurred) — 62 messaging conversations started, ₹10.86 per conversation, ₹673.10 spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">India · Psychology</span>
-            </div>
-            <p class="ad-card-detail">62 conversations · &#8377;10.86 each · &#8377;673.10 spent</p>
-          </article>
-
-          <article class="ad-card" data-region="india">
-            <button type="button" class="ad-card-btn" data-caption="India — Calicut LLB campaign (813681): 37 conversations, ₹11.67/conv, ₹431.88 spent" aria-label="Enlarge Calicut LLB 813681 ad result">
-              <img src="assets/ads/india-llb-calicut-1.webp" alt="Meta Ads result: Calicut LLB engagement campaign (813681) — 37 messaging conversations started, ₹11.67 per conversation, ₹431.88 spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">India · Calicut LLB</span>
-            </div>
-            <p class="ad-card-detail">37 conversations · &#8377;11.67 each · &#8377;431.88 spent</p>
-          </article>
-
-          <article class="ad-card" data-region="india">
-            <button type="button" class="ad-card-btn" data-caption="India — LLB engagement campaign (name blurred): 35 conversations, ₹12.16/conv, ₹425.49 spent" aria-label="Enlarge India LLB engagement ad result">
-              <img src="assets/ads/india-llb-1.webp" alt="Meta Ads result: LLB engagement campaign (name blurred) — 35 messaging conversations started, ₹12.16 per conversation, ₹425.49 spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">India · LLB Campaign</span>
-            </div>
-            <p class="ad-card-detail">35 conversations · &#8377;12.16 each · &#8377;425.49 spent</p>
-          </article>
-
-          <article class="ad-card" data-region="india">
-            <button type="button" class="ad-card-btn" data-caption="India — Calicut LLB campaign (812901): 29 conversations, ₹14.33/conv, ₹415.58 spent" aria-label="Enlarge Calicut LLB 812901 ad result">
-              <img src="assets/ads/india-llb-calicut-2.webp" alt="Meta Ads result: Calicut LLB engagement campaign (812901) — 29 messaging conversations started, ₹14.33 per conversation, ₹415.58 spent">
-            </button>
-            <div class="ad-card-meta">
-              <span class="ad-region">India · Calicut LLB</span>
-            </div>
-            <p class="ad-card-detail">29 conversations · &#8377;14.33 each · &#8377;415.58 spent</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEO & GA4 RESULTS (BENCHMARKED) -->
-    <section class="section" id="seo">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">SEO results (Takhlees)</h2>
-          <p class="section-desc">Selected GA4 snapshots from Takhlees Transactions LLC where performance clearly beats 2025–2026 industry benchmarks. Click any report to enlarge.</p>
-        </div>
-
-        <div class="seo-summary">
-          <div class="fact">
-            <span class="fact-num">56.6%</span>
-            <span class="fact-label">Organic Search share of sessions (6,928 / 12,241)</span>
-            <span class="fact-note">2&times;+ typical 25–27% web &amp; B2B share</span>
-          </div>
-          <div class="fact">
-            <span class="fact-num">53.9%</span>
-            <span class="fact-label">Organic Search share of new users (5,139 / 9,538)</span>
-            <span class="fact-note">3&times;+ median 16% organic discovery</span>
-          </div>
-          <div class="fact">
-            <span class="fact-num">61.7%</span>
-            <span class="fact-label">Active users located in the UAE (5,785 / 9,381)</span>
-            <span class="fact-note">Strong local targeting for Abu Dhabi services</span>
-          </div>
-        </div>
-
-        <div class="seo-grid">
-          <article class="seo-card">
-            <button type="button" class="seo-card-btn" data-caption="GA4 — Sessions by channel (Takhlees): 6,928 Organic Search out of 12,241 total (56.6%)" aria-label="Enlarge GA4 organic sessions screenshot">
-              <img src="assets/seo/ga4-organic-sessions.webp" alt="GA4 report showing 12,241 total sessions with 6,928 from Organic Search (56.6 percent)">
-            </button>
-            <h3 class="seo-card-title">Organic Search drives 56.6% of sessions</h3>
-            <p class="seo-card-detail">6,928 Organic Search vs. 4,033 Direct, 479 Referral, and 368 Organic Social.</p>
-          </article>
-
-          <article class="seo-card">
-            <button type="button" class="seo-card-btn" data-caption="GA4 — New users by first channel (Takhlees): 5,139 Organic Search out of 9,538 total (53.9%)" aria-label="Enlarge GA4 organic new users screenshot">
-              <img src="assets/seo/ga4-organic-new-users.webp" alt="GA4 report showing 9,538 new users with 5,139 acquired via Organic Search (53.9 percent)">
-            </button>
-            <h3 class="seo-card-title">53.9% of new users arrive organically</h3>
-            <p class="seo-card-detail">5,139 first-time visitors discovered Takhlees through unpaid search, ahead of Direct (3,493).</p>
-          </article>
-
-          <article class="seo-card">
-            <button type="button" class="seo-card-btn" data-caption="GA4 — Active users by country (Takhlees): 5,785 in UAE out of 9,381 total (61.7%)" aria-label="Enlarge GA4 active users by country screenshot">
-              <img src="assets/seo/ga4-uae-users.webp" alt="GA4 report showing 9,381 active users with 5,785 from the United Arab Emirates (61.7 percent)">
-            </button>
-            <h3 class="seo-card-title">61.7% UAE audience concentration</h3>
-            <p class="seo-card-detail">5,785 UAE active users — aligned with local Abu Dhabi &amp; UAE government/PRO services.</p>
-          </article>
-        </div>
-
-        <div class="seo-footnote">
-          <span>Top titled content: <strong>UAE Engineering License 2026 guide</strong> (2,048 views), <strong>Our Branches</strong> (1,008), and <strong>Contact</strong> (805).</span>
-          <span>Benchmarks: Ahrefs (Nov 2026, 26.6% search share), Dreamdata (2026, 25% B2B organic), Semrush (2025, 16.0% median).</span>
-        </div>
-
-        <div class="rankings-block">
-          <div class="rankings-head">
-            <h3 class="rankings-title">Verified Google Page-1 rankings &amp; AI/local signals (Dec 2026)</h3>
-            <span class="rankings-meta">Non-branded queries where takhleesbusiness.com ranks on page 1 alongside UAE gov &amp; law portals</span>
+        <div class="highlights-grid">
+          <div class="highlight-card" data-reveal style="--d:0ms">
+            <span class="highlight-num">AED 2.53</span>
+            <h3 class="highlight-title">Weighted UAE ad cost per inquiry</h3>
+            <p class="highlight-desc">120 messaging conversations generated for AED 303.77 total spend across two Takhlees Meta Ads campaigns in Abu Dhabi.</p>
+            <a href="ads.html" class="link-subtle" style="align-self:flex-start;margin-top:0.35rem;">View ad report</a>
           </div>
 
-          <div class="rankings-table-wrap">
-            <table class="rankings-table">
-              <thead>
-                <tr>
-                  <th>Search query (non-branded)</th>
-                  <th>Position</th>
-                  <th>Ranking page</th>
-                  <th>Proof</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>cctv permit abu dhabi admcc guide</td>
-                  <td><span class="rank-pos">Page 1 (#6)</span></td>
-                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/cctv-permit-abu-dhabi-the-complete-2026-admcc-guide" target="_blank" rel="noopener noreferrer">2026 ADMCC Guide ↗</a></td>
-                  <td><a class="rank-link" href="https://www.google.com/search?q=cctv+permit+abu+dhabi+admcc+guide" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
-                </tr>
-                <tr>
-                  <td>equivalency certificate registration uae</td>
-                  <td><span class="rank-pos">Page 1 (#8)</span></td>
-                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/equivalency-certificate-registration-in-uae-getyour-foreign-degree-recognized-with-takhleesbusiness" target="_blank" rel="noopener noreferrer">Equivalency Guide ↗</a></td>
-                  <td><a class="rank-link" href="https://www.google.com/search?q=equivalency+certificate+registration+uae" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
-                </tr>
-                <tr>
-                  <td>affordable pro services abu dhabi</td>
-                  <td><span class="rank-pos">Page 1 (#8)</span></td>
-                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/affordable-and-efficient-pro-services-in-abu-dhabi-2026" target="_blank" rel="noopener noreferrer">Abu Dhabi PRO Guide ↗</a></td>
-                  <td><a class="rank-link" href="https://www.google.com/search?q=affordable+pro+services+abu+dhabi" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
-                </tr>
-                <tr>
-                  <td>civil marriage sharia marriage registration abu dhabi</td>
-                  <td><span class="rank-pos">Page 1 (#9)</span></td>
-                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/civil-marriage-and-sharia-marriage-registration-in-abu-dhabi-2026-step-by-step-guide" target="_blank" rel="noopener noreferrer">Marriage Registration Guide ↗</a></td>
-                  <td><a class="rank-link" href="https://www.google.com/search?q=civil+marriage+sharia+marriage+registration+abu+dhabi" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
-                </tr>
-                <tr>
-                  <td>uae family residence visa 2026 abu dhabi cost requirements</td>
-                  <td><span class="rank-pos">Page 1 (#9)</span></td>
-                  <td><a class="rank-link" href="https://takhleesbusiness.com/blog/uae-family-residence-visa-2026-complete-requirements-cost-and-step-by-step-guide" target="_blank" rel="noopener noreferrer">Family Visa Guide ↗</a></td>
-                  <td><a class="rank-link" href="https://www.google.com/search?q=uae+family+residence+visa+2026+abu+dhabi+cost+requirements" target="_blank" rel="noopener noreferrer">Check Google ↗</a></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="highlight-card" data-reveal style="--d:90ms">
+            <span class="highlight-num">+50%</span>
+            <h3 class="highlight-title">Organic traffic growth at Haadimedics</h3>
+            <p class="highlight-desc">Structured healthcare treatment content, SEO planning, and PPC support delivered sustained organic growth for medical travel.</p>
+            <a href="work.html#haadimedics" class="link-subtle" style="align-self:flex-start;margin-top:0.35rem;">See case study</a>
           </div>
 
-          <div class="local-proof-row">
-            <span>Local Maps authority: <strong>Takhlees Typing Center Al Falah</strong> — 5.0/5 (1,464 reviews) · <strong>Takhlees Business Services</strong> — 4.9/5 (42 reviews).</span>
-            <span>Official directory: <a href="https://mohre.gov.ae/en/services/approved-services-centers-new1/takhlees-transactions-llc-opc-branch" target="_blank" rel="noopener noreferrer">MOHRE Approved Center #2691251 ↗</a></span>
-          </div>
-          <p class="rankings-meta" style="margin-top:0.65rem;">
-            Takhlees also surfaces in Abu Dhabi local search and AI assistant recommendations for typing &amp; PRO services. Exact positions and AI suggestions vary by location, device, and personalization.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section section-muted" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Experience</h2>
-          <p class="section-desc">3+ years across digital marketing, SEO, social media, education, and public &amp; business relations.</p>
-        </div>
-
-        <div class="exp-list">
-          <div class="exp-row">
-            <div>
-              <div class="exp-date">June 2025 – Present</div>
-              <div class="exp-place">Abu Dhabi, UAE</div>
-            </div>
-            <div>
-              <div class="exp-role">Digital Marketer · Public &amp; Business Relations · Marketing Manager</div>
-              <div class="exp-org">Takhlees Transactions LLC</div>
-              <p class="exp-desc">Digital marketing, SEO (UAE keyword ranking &amp; AI search visibility), Google Ads, Meta Ads, PR, business relations, and UAE government/PRO portals including MOHRE and ICP/GDRFA, business setup, and licensing.</p>
-            </div>
-          </div>
-
-          <div class="exp-row">
-            <div>
-              <div class="exp-date">May 2024 – June 2025</div>
-              <div class="exp-place">India</div>
-            </div>
-            <div>
-              <div class="exp-role">Marketing Manager · Business Analyst · Educator</div>
-              <div class="exp-org">Malabar College of Science and Skills</div>
-              <p class="exp-desc">Integrated campaigns that helped raise student enrolment by over 30%. Market research, KPI analysis, social media, SEO, content marketing, and mentoring students in digital marketing and AI tools.</p>
-            </div>
-          </div>
-
-          <div class="exp-row">
-            <div>
-              <div class="exp-date">June 2023 – July 2024</div>
-              <div class="exp-place">India</div>
-            </div>
-            <div>
-              <div class="exp-role">Digital Marketing Manager</div>
-              <div class="exp-org">Haadimedics</div>
-              <p class="exp-desc">SEO and digital campaigns that increased organic website traffic by 50%. Also managed Google Ads PPC, social media campaigns, data-driven content planning, and performance monitoring.</p>
-            </div>
-          </div>
-
-          <div class="exp-row">
-            <div>
-              <div class="exp-date">May 2023 – June 2024</div>
-              <div class="exp-place">India</div>
-            </div>
-            <div>
-              <div class="exp-role">Social Media Manager &amp; Digital Marketer</div>
-              <div class="exp-org">Dcode Plus</div>
-              <p class="exp-desc">Platform-tailored content across Instagram, Facebook, X/Twitter, and LinkedIn, social analytics, online PR, and seasonal campaigns.</p>
-            </div>
-          </div>
-
-          <div class="exp-row">
-            <div>
-              <div class="exp-date">Freelance</div>
-              <div class="exp-place">India</div>
-            </div>
-            <div>
-              <div class="exp-role">Digital Marketing Freelancer</div>
-              <div class="exp-org">Independent Practice</div>
-              <p class="exp-desc">Managed marketing for almost 10 companies independently — SEO, Google Ads, Meta Ads, social media, and lead generation on lean budgets with direct owner coordination.</p>
-            </div>
+          <div class="highlight-card" data-reveal style="--d:180ms">
+            <span class="highlight-num">30%+</span>
+            <h3 class="highlight-title">Enrolment lift at Malabar College</h3>
+            <p class="highlight-desc">Integrated admissions marketing combining market research, KPI tracking, social media, SEO, and hands-on AI teaching.</p>
+            <a href="work.html#malabar" class="link-subtle" style="align-self:flex-start;margin-top:0.35rem;">See case study</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS & TOOLS -->
-    <section class="section" id="skills">
+    <!-- CLOSING CTA -->
+    <section class="section section-muted">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Skills &amp; tools</h2>
-          <p class="section-desc">Practical capabilities built across client, agency, and in-house marketing roles.</p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3>SEO &amp; Search</h3>
-            <ul>
-              <li>Technical SEO audits</li>
-              <li>Keyword research (EN &amp; AR)</li>
-              <li>On-page &amp; off-page SEO</li>
-              <li>Local SEO (UAE focus)</li>
-              <li>Schema &amp; Core Web Vitals</li>
-              <li>AI search visibility</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Paid Ads</h3>
-            <ul>
-              <li>Google Ads (Search / PPC)</li>
-              <li>Meta Ads Manager</li>
-              <li>Lead generation campaigns</li>
-              <li>Retargeting &amp; lookalikes</li>
-              <li>Tag Manager &amp; pixels</li>
-              <li>Budget optimisation</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Content, Social &amp; AI</h3>
-            <ul>
-              <li>Instagram, FB, LinkedIn, X</li>
-              <li>Content calendars &amp; copy</li>
-              <li>Online public relations</li>
-              <li>Email marketing &amp; automation</li>
-              <li>AI content workflows</li>
-              <li>Prompt engineering</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Relations &amp; Operations</h3>
-            <ul>
-              <li>Public &amp; business relations</li>
-              <li>Stakeholder communication</li>
-              <li>MOHRE &amp; ICP/GDRFA portals</li>
-              <li>Business setup &amp; licensing</li>
-              <li>Multi-client coordination</li>
-              <li>Arabic, English, Malayalam</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tools-strip">
-          <span class="tools-label">Tools I use</span>
-          <p class="tools-text">
-            Google Analytics 4, Google Search Console, SEMrush, Google Ads, Meta Ads Manager / Business Suite, Google Tag Manager, HubSpot, Mailchimp, Hootsuite, Canva.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION & INTERESTS -->
-    <section class="section section-muted" id="background">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Background</h2>
-        </div>
-
-        <div class="bg-grid">
+        <div class="next-page-cta" data-reveal>
           <div>
-            <div class="info-table">
-              <div class="info-row">
-                <span class="info-key">MBA</span>
-                <div class="info-val">Pondicherry University, India<span>Result awaiting</span></div>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Degree</span>
-                <div class="info-val">BA English Literature<span>University of Calicut</span></div>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Languages</span>
-                <div class="info-val">Arabic, English, Malayalam</div>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Location</span>
-                <div class="info-val">Abu Dhabi, UAE<span>Employment Visa · One-month notice period</span></div>
-              </div>
-            </div>
+            <p class="next-kicker">Open to roles in Abu Dhabi &amp; UAE</p>
+            <h2 class="next-title">Looking for a marketer who bridges SEO, ads, and client relations?</h2>
+            <p class="next-desc">Employment Visa in Abu Dhabi · 1-month notice · Fluent in Arabic, English, and Malayalam.</p>
           </div>
-
-          <div class="interests-copy">
-            <h3>Research &amp; reading interests</h3>
-            <p>
-              Alongside marketing work, I read and write about how digital technology affects culture, attention, and ethics — particularly in the Gulf context.
-            </p>
-            <ul class="interests-list">
-              <li>Digital ethics in AI and algorithmic decision-making</li>
-              <li>Technology adoption in Gulf cultural and religious contexts</li>
-              <li>Attention, distraction, and philosophy of focus</li>
-              <li>Social media and identity among UAE youth</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div>
-            <h2 class="section-title">Get in touch</h2>
-            <p class="section-desc" style="margin-top:0.85rem;">
-              Open to roles in digital marketing, SEO, social media, performance marketing, and public or business relations in Abu Dhabi or across the UAE.
-            </p>
-            <div class="contact-details">
-              <div class="contact-row">
-                <span>Email</span>
-                <a href="mailto:ibnhafeezsabith@gmail.com">ibnhafeezsabith@gmail.com</a>
-              </div>
-              <div class="contact-row">
-                <span>Phone / WhatsApp</span>
-                <a href="tel:+971507033492">+971 50 703 3492</a>
-              </div>
-              <div class="contact-row">
-                <span>Current company</span>
-                <a href="https://takhleesbusiness.com" target="_blank" rel="noopener noreferrer">takhleesbusiness.com ↗</a>
-              </div>
-              <div class="contact-row">
-                <span>Visa &amp; notice</span>
-                <strong>Employment Visa · 1 month</strong>
-              </div>
-            </div>
-          </div>
-
-          <form class="contact-form" id="contact-form">
-            <div class="form-row-2">
-              <div class="field">
-                <label for="cf-name">Name *</label>
-                <input id="cf-name" type="text" placeholder="Your name" required>
-              </div>
-              <div class="field">
-                <label for="cf-email">Email *</label>
-                <input id="cf-email" type="email" placeholder="you@company.com" required>
-              </div>
-            </div>
-            <div class="form-row-2">
-              <div class="field">
-                <label for="cf-phone">Phone</label>
-                <input id="cf-phone" type="tel" placeholder="+971 XX XXX XXXX">
-              </div>
-              <div class="field">
-                <label for="cf-subject">Subject</label>
-                <select id="cf-subject">
-                  <option>Job Opportunity</option>
-                  <option>Digital Marketing Role</option>
-                  <option>SEO Role</option>
-                  <option>Social Media Role</option>
-                  <option>Performance Marketing Role</option>
-                  <option>PR / Business Relations Role</option>
-                  <option>Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="cf-message">Message *</label>
-              <textarea id="cf-message" placeholder="Share a quick note about the role or team." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" id="contact-submit">Send via WhatsApp</button>
-            <p class="form-note">Opens WhatsApp (+971 50 703 3492) with your message pre-filled.</p>
-          </form>
+          <a href="contact.html" class="btn btn-primary">Start a conversation &rarr;</a>
         </div>
       </div>
     </section>
@@ -842,18 +252,16 @@
     <div class="container footer-inner">
       <span>&copy; 2026 Muhammed Sabith · Abu Dhabi, UAE</span>
       <div class="footer-links">
-        <a href="#top">Top</a>
-        <a href="#work">Work</a>
-        <a href="#ads">Ad results</a>
-        <a href="#seo">SEO results</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="work.html">Work</a>
+        <a href="ads.html">Ad results</a>
+        <a href="seo.html">SEO results</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true">
     <div class="lightbox-box">
       <div class="lightbox-top">
@@ -865,9 +273,7 @@
       </div>
     </div>
   </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
